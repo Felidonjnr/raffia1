@@ -123,6 +123,7 @@ export type ViewRoute =
   | { type: 'explore'; section?: string }
   | { type: 'project'; section?: 'about' | 'vision' | 'legacy-year' | 'programmes' | 'impact' | 'partners' }
   | { type: 'legacy_year' }
+  | { type: 'incubator' }
   | { type: 'festival' }
   | { type: 'checkout' }
   | { type: 'get_involved'; section?: 'partner' | 'sponsor' | 'donate' | 'volunteer' | 'maker' | 'schools' | 'young-people' | 'creatives' | 'businesses' | 'media' }
