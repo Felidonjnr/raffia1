@@ -41,7 +41,7 @@ const LEGACY_STAGES = [
   },
   {
     title: 'BUILD',
-    subtitle: 'Raffia Business Incubator',
+    subtitle: 'Raffia Incubation and Training Program',
     desc: 'Strong ideas become products, businesses, partnerships and livelihoods.',
     image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg',
     timeframe: 'PROGRAMME 04',
@@ -291,7 +291,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
                   <span className="block text-[#D17A52] font-serif italic font-normal">BUILD IT WITH RAFFIA.</span>
                 </h2>
                 <p className="mt-6 max-w-xl text-base sm:text-lg text-white/75 leading-relaxed font-sans">
-                  Turn your ideas into products, services and business opportunities. The Raffia Enterprise Incubation &amp; Training Programme is designed for entrepreneurs, business owners, artisans, designers and innovators ready to explore what can be built with raffia.
+                  Turn your ideas into products, services and business opportunities. The Raffia Incubation and Training Program is designed for entrepreneurs, business owners, artisans, designers and innovators ready to explore what can be built with raffia.
                 </p>
               </MotionReveal>
 
@@ -306,7 +306,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
                   onClick={() => onNavigate({ type: 'incubator' })}
                   className="button mt-9 inline-flex min-h-12 items-center justify-center gap-3 bg-[#B65332] text-white hover:bg-[#C96540] px-7 py-4 text-xs sm:text-sm font-sans tracking-wider uppercase font-bold cursor-pointer transition-all"
                 >
-                  <span>EXPLORE THE PROGRAMME</span>
+                  <span>EXPLORE THE PROGRAM</span>
                   <ArrowUpRight size={17} />
                 </button>
               </MotionReveal>
@@ -317,7 +317,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
                 <button
                   type="button"
                   onClick={() => onNavigate({ type: 'incubator' })}
-                  aria-label="Explore the Raffia Enterprise Incubation and Training Programme"
+                  aria-label="Explore the Raffia Incubation and Training Program"
                   className="group relative block w-full aspect-[4/3] sm:aspect-[16/11] overflow-hidden border border-white/15 bg-[#11100E] text-left"
                 >
                   <img
@@ -332,7 +332,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
                   </div>
                   <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4 text-white">
                     <div>
-                      <span className="block text-xs font-bold tracking-[0.18em] uppercase text-[#C8A978] mb-2">THE RAFFIA INCUBATOR</span>
+                      <span className="block text-xs font-bold tracking-[0.18em] uppercase text-[#C8A978] mb-2">RAFFIA INCUBATION & TRAINING PROGRAM</span>
                       <span className="block text-2xl sm:text-3xl font-black leading-tight">CREATE. DEVELOP. GROW.</span>
                     </div>
                     <span className="shrink-0 w-11 h-11 grid place-items-center rounded-full bg-[#B65332] text-white group-hover:bg-[#C8A978] group-hover:text-[#241A14] transition-colors">
@@ -379,7 +379,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
                 key={st.subtitle}
                 whileHover={{ y: -6 }}
                 onClick={() => {
-                  if (st.subtitle === 'Raffia Business Incubator') {
+                  if (st.subtitle === 'Raffia Incubation and Training Program') {
                     onNavigate({ type: 'incubator' });
                     return;
                   }
