@@ -132,13 +132,13 @@ export const IncubatorPage: React.FC<IncubatorPageProps> = ({ onNavigate }) => {
             <ArrowLeft size={16} /> Return to Homepage
           </button>
           <div className="max-w-4xl">
-            <p className="text-xs sm:text-sm font-bold tracking-[0.24em] uppercase text-[#C8A978] mb-5">RAFFIA LEGACY · ENTERPRISE DEVELOPMENT</p>
+            <p className="text-xs sm:text-sm font-bold tracking-[0.24em] uppercase text-[#C8A978] mb-5">RAFFIA LEGACY · INCUBATION & TRAINING PROGRAM</p>
             <h1 className="text-5xl sm:text-7xl lg:text-[6.5rem] font-black leading-[0.91] tracking-[-0.045em]">
               HAVE AN IDEA?
               <span className="block text-[#D17A52] font-serif italic font-normal tracking-[-0.03em]">BUILD IT WITH RAFFIA.</span>
             </h1>
             <p className="max-w-2xl mt-7 text-base sm:text-xl text-white/85 leading-relaxed">
-              The Raffia Enterprise Incubation &amp; Training Programme is an opportunity for business owners, aspiring entrepreneurs, artisans and innovators to develop products, services and businesses around the possibilities of raffia.
+              The Raffia Incubation and Training Program is an opportunity for business owners, aspiring entrepreneurs, artisans and innovators to develop products, services and businesses around the possibilities of raffia.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <button
