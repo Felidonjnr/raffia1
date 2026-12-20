@@ -22,6 +22,7 @@ const CheckoutPage = lazy(() => import('./pages/CheckoutPage').then((module) => 
 const ProjectPage = lazy(() => import('./pages/ProjectPage').then((module) => ({ default: module.ProjectPage })));
 const LegacyYearPage = lazy(() => import('./pages/LegacyYearPage').then((module) => ({ default: module.LegacyYearPage })));
 const FestivalPage = lazy(() => import('./pages/FestivalPage').then((module) => ({ default: module.FestivalPage })));
+const IncubatorPage = lazy(() => import('./pages/IncubatorPage').then((module) => ({ default: module.IncubatorPage })));
 const GetInvolvedPage = lazy(() => import('./pages/GetInvolvedPage').then((module) => ({ default: module.GetInvolvedPage })));
 const RaffiaPage = lazy(() => import('./pages/RaffiaPage').then((module) => ({ default: module.RaffiaPage })));
 const ExplorePage = lazy(() => import('./pages/ExplorePage').then((module) => ({ default: module.ExplorePage })));
@@ -72,6 +73,7 @@ function routeFromHash(hash: string): ViewRoute {
     const topicSlug = hash.replace('#/raffia', '').replace(/^\//, '') || undefined;
     return { type: 'raffia', topicSlug };
   }
+  if (hash.startsWith('#/incubator')) return { type: 'incubator' };
   if (hash.startsWith('#/festival')) {
     return { type: 'festival' };
   }
@@ -104,6 +106,7 @@ export default function App() {
     else if (route.type === 'makers') window.location.hash = '#/makers';
     else if (route.type === 'maker_detail') window.location.hash = `#/makers/${route.slug}`;
     else if (route.type === 'festival') window.location.hash = '#/festival';
+    else if (route.type === 'incubator') window.location.hash = '#/incubator';
     else if (route.type === 'legacy_year') window.location.hash = '#/legacy-year';
     else if (route.type === 'get_involved') window.location.hash = route.section ? `#/get-involved/${route.section}` : '#/get-involved';
     else if (route.type === 'raffia') window.location.hash = route.topicSlug ? `#/raffia/${route.topicSlug}` : '#/raffia';
@@ -205,6 +208,9 @@ export default function App() {
               {currentRoute.type === 'get_involved' && (
                 <GetInvolvedPage initialSection={currentRoute.section} onNavigate={navigateTo} />
               )}
+              {currentRoute.type === 'incubator' && (
+                <IncubatorPage onNavigate={navigateTo} />
+              )}
               {currentRoute.type === 'festival' && (
                 <FestivalPage onNavigate={navigateTo} />
               )}
@@ -227,6 +233,7 @@ export default function App() {
                 currentRoute.type !== 'project' &&
                 currentRoute.type !== 'get_involved' &&
                 currentRoute.type !== 'festival' &&
+                currentRoute.type !== 'incubator' &&
                 currentRoute.type !== 'legacy_year' &&
                 currentRoute.type !== 'raffia' &&
                 currentRoute.type !== 'explore' && (
