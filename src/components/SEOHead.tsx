@@ -64,8 +64,8 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ route }) => {
       description =
         'The year-round ecosystem connecting school programmes, young innovators, design challenges, business incubators, and the Raffia Festival.';
     } else if (route.type === 'incubator') {
-      title = 'Raffia Enterprise Incubation & Training Programme | Raffia Legacy';
-      description = 'Explore the Raffia Enterprise Incubation & Training Programme for entrepreneurs, business owners, artisans, designers and innovators developing raffia-based products and services.';
+      title = 'Raffia Incubation and Training Program | Raffia Legacy';
+      description = 'Explore the Raffia Incubation and Training Program for entrepreneurs, business owners, artisans, designers and innovators developing raffia-based products and services.';
     } else if (route.type === 'festival') {
       title = 'The Raffia Festival | The Flagship Cultural Event';
       description =
