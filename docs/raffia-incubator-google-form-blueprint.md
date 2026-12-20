@@ -1,14 +1,14 @@
-# Raffia Enterprise Incubation & Training Programme — Google Form Blueprint
+# Raffia Incubation and Training Program — Google Form Blueprint
 
 This is the proposed structure for one Google Form with conditional sections. Use the same form for all three participation pathways so every applicant is captured in one response sheet.
 
 ## Form title
 
-**Raffia Enterprise Incubation & Training Programme — Application Form**
+**Raffia Incubation and Training Program — Application Form**
 
 ## Form description
 
-Thank you for your interest in the Raffia Enterprise Incubation & Training Programme.
+Thank you for your interest in the Raffia Incubation and Training Program.
 
 The programme is intended for business owners, aspiring entrepreneurs, artisans, designers, innovators and service providers who want to develop products, services or business opportunities around raffia.
 
