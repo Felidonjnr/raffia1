@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowUpRight, ArrowRight, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { BrushStrokeUnderline } from './RaffiaLogo';
 
 export interface HeroSlide {
@@ -56,7 +56,7 @@ interface InteractiveHeroGalleryProps {
   seconds: number;
   onExploreLegacy: () => void;
   onShopCollection: () => void;
-  onInspectImage?: (slide: HeroSlide) => void;
+  onGetTicket: () => void;
 }
 
 export const InteractiveHeroGallery: React.FC<InteractiveHeroGalleryProps> = ({
@@ -66,7 +66,7 @@ export const InteractiveHeroGallery: React.FC<InteractiveHeroGalleryProps> = ({
   seconds,
   onExploreLegacy,
   onShopCollection,
-  onInspectImage,
+  onGetTicket,
 }) => {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -147,75 +147,19 @@ export const InteractiveHeroGallery: React.FC<InteractiveHeroGalleryProps> = ({
 
       {/* Main Event Lockup: High-Impact Typography Grounded in Imagery */}
       <div className="relative z-10 w-full max-w-5xl mx-auto px-6 sm:px-10 py-20 sm:py-28 text-center flex flex-col items-center justify-center mt-12 sm:mt-8">
-        {/* Eyebrow Label */}
-        <motion.div
-          initial={{ opacity: 0, y: -14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-4 sm:mb-6"
-        >
-          <p className="text-sm sm:text-base font-sans tracking-[0.22em] text-[#C8A978] uppercase font-bold drop-shadow-md">
-            DANCE VILLE PRESENTS
-          </p>
-        </motion.div>
-
-        {/* Master Brand Heading Lockup */}
+        {/* Festival identity */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.15 }}
-          className="mb-4 sm:mb-6 flex flex-col items-center"
+          className="mb-7 sm:mb-9 flex flex-col items-center"
         >
-          <div className="flex flex-wrap items-baseline justify-center gap-x-3 sm:gap-x-5 leading-none">
-            <span
-              style={{
-                fontFamily: "'Bodoni Moda', serif",
-                fontWeight: 500,
-                fontSize: 'clamp(3.8rem, 11vw, 9.5rem)',
-                letterSpacing: '-0.025em',
-                color: '#F3EBDD',
-                lineHeight: 0.95,
-                textShadow: '0 4px 24px rgba(0,0,0,0.6)',
-              }}
-            >
-              Raffia
-            </span>
-            <span
-              style={{
-                fontFamily: "'Poppins', sans-serif",
-                fontWeight: 800,
-                fontSize: 'clamp(3rem, 9vw, 8rem)',
-                letterSpacing: '-0.035em',
-                color: '#B65332',
-                lineHeight: 0.95,
-                textShadow: '0 4px 24px rgba(0,0,0,0.6)',
-              }}
-            >
-              LEGACY
-            </span>
-          </div>
-
-          <div className="w-full max-w-md sm:max-w-lg mt-3 sm:mt-4 overflow-visible filter drop-shadow-lg">
-            <BrushStrokeUnderline
-              className="w-full h-3 sm:h-4"
-              color="#B65332"
-            />
-          </div>
-        </motion.div>
-
-        {/* Event Cadence Tagline (PDF Page 1) */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className="mb-7 max-w-2xl"
-        >
-          <p className="text-base sm:text-lg md:text-xl font-sans tracking-[0.16em] text-[#F3EBDD] uppercase font-bold drop-shadow-sm">
-            A YEAR-ROUND CELEBRATION OF RAFFIA
+          <p className="mb-4 text-xs sm:text-sm font-sans font-bold tracking-[0.28em] text-[#C8A978] uppercase drop-shadow-md">
+            THE FLAGSHIP CELEBRATION
           </p>
-          <p className="text-sm sm:text-base text-[#F3EBDD]/90 mt-3 font-sans leading-relaxed max-w-xl mx-auto drop-shadow">
-            A year-round celebration of raffia as a symbol of African heritage, sustainable creativity, innovation and economic opportunity.
-          </p>
+          <h1 className="text-[#F3EBDD] font-black tracking-[-0.055em] leading-[0.88] drop-shadow-2xl text-6xl sm:text-7xl md:text-8xl lg:text-9xl">
+            RAFFIA <span className="block text-[#B65332]">FESTIVAL</span>
+          </h1>
         </motion.div>
 
         {/* Festival Countdown */}
@@ -253,34 +197,29 @@ export const InteractiveHeroGallery: React.FC<InteractiveHeroGalleryProps> = ({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.5 }}
-          className="flex flex-wrap items-center justify-center gap-4 w-full sm:w-auto"
+          className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto"
         >
           <button
             onClick={onExploreLegacy}
-            className="w-full sm:w-auto button bg-[#B65332] text-white hover:bg-[#a04627] font-bold px-8 py-4 text-xs sm:text-sm tracking-wider cursor-pointer shadow-xl transition-all flex items-center justify-center gap-2 group"
+            className="w-full sm:w-auto button bg-[#B65332] text-white hover:bg-[#a04627] font-bold px-7 sm:px-8 py-4 text-xs sm:text-sm tracking-wider cursor-pointer shadow-xl transition-all flex items-center justify-center gap-2 group"
           >
             <span>EXPLORE THE PROJECT</span>
             <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform" />
           </button>
-
           <button
             onClick={onShopCollection}
-            className="w-full sm:w-auto button bg-transparent border-2 border-[#F3EBDD]/60 text-[#F3EBDD] hover:bg-[#F3EBDD] hover:text-[#11100E] font-bold px-8 py-4 text-xs sm:text-sm tracking-wider cursor-pointer transition-all flex items-center justify-center gap-2"
+            className="w-full sm:w-auto button bg-transparent border-2 border-[#F3EBDD]/60 text-[#F3EBDD] hover:bg-[#F3EBDD] hover:text-[#11100E] font-bold px-7 sm:px-8 py-4 text-xs sm:text-sm tracking-wider cursor-pointer transition-all flex items-center justify-center gap-2"
           >
             <span>RAFFIA MARKETPLACE</span>
             <ArrowUpRight size={17} />
           </button>
-
-          {onInspectImage && (
-            <button
-              onClick={() => onInspectImage(slide)}
-              className="p-3 bg-white/10 hover:bg-white/25 text-white/80 hover:text-white border border-white/20 transition-all cursor-pointer hidden sm:flex items-center gap-1.5 text-xs font-mono"
-              title="Inspect photography in full screen"
-            >
-              <Maximize2 size={16} />
-              <span>VIEW PHOTO</span>
-            </button>
-          )}
+          <button
+            onClick={onGetTicket}
+            className="w-full sm:w-auto button bg-[#C8A978] text-[#11100E] hover:bg-[#F3EBDD] font-bold px-7 sm:px-8 py-4 text-xs sm:text-sm tracking-wider cursor-pointer shadow-xl transition-all flex items-center justify-center gap-2"
+          >
+            <span>GET YOUR TICKET</span>
+            <ArrowUpRight size={17} />
+          </button>
         </motion.div>
       </div>
 
