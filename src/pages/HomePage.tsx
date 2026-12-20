@@ -198,14 +198,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
         seconds={seconds}
         onExploreLegacy={() => scrollToSection('why-raffia')}
         onShopCollection={() => onNavigate({ type: 'marketplace' })}
-        onInspectImage={(slide: HeroSlide) =>
-          setLightboxImage({
-            src: slide.image,
-            title: slide.title,
-            subtitle: slide.caption,
-            category: slide.theme,
-          })
-        }
+        onGetTicket={() => onNavigate({ type: 'festival' })}
       />
 
       {/* WHY RAFFIA? (PDF Page 2) */}
