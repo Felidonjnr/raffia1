@@ -153,3 +153,18 @@ The organisers must still confirm:
 5. The privacy notice / data-retention approach and a team contact for applicant questions.
 
 Do not publish wording that promises a funded place. State that applications are processed in order received and that both places and funding remain subject to eligibility and availability.
+
+
+## Generate the Google Form automatically
+
+The repository includes `scripts/create-raffia-incubator-google-form.gs`.
+
+1. Open [Google Apps Script](https://script.google.com/) while signed in to the Google account that should own the form.
+2. Create a new project, replace the starter code with the contents of that script, and run `createRaffiaIncubatorApplicationForm`.
+3. Approve Google's requested permissions. The script creates the form and a linked response spreadsheet with an internal review tab.
+4. Open the execution log and copy the **RESPONDER FORM URL**. Keep the **FORM EDIT URL** private for the organisers.
+5. Add the responder URL to Vercel as the environment variable `VITE_RAFFIA_INCUBATOR_GOOGLE_FORM_URL`, then redeploy the site.
+
+The script stores the created form and spreadsheet URLs in Script Properties. Running it again after a successful first run logs the existing URLs instead of creating duplicate forms.
+
+The Google Form and spreadsheet are created in the Google account that runs the script. The script has not been executed from this repository, so no live form URL exists until an authorised owner runs it.
