@@ -1,5 +1,5 @@
 /**
- * Creates the Raffia Enterprise Incubation & Training Programme application form.
+ * Creates the Raffia Incubation and Training Program application form.
  *
  * Run createRaffiaIncubatorApplicationForm() once from script.google.com
  * using the Google account that should own the form and response spreadsheet.
@@ -20,9 +20,9 @@ function createRaffiaIncubatorApplicationForm() {
     return;
   }
 
-  const form = FormApp.create('Raffia Enterprise Incubation & Training Programme — Application Form');
+  const form = FormApp.create('Raffia Incubation and Training Program — Application Form');
   form.setDescription(
-    'Thank you for your interest in the Raffia Enterprise Incubation & Training Programme.\n\n' +
+    'Thank you for your interest in the Raffia Incubation and Training Program.\n\n' +
     'The programme is intended for business owners, aspiring entrepreneurs, artisans, designers, innovators and service providers who want to develop products, services or business opportunities around raffia.\n\n' +
     'Applications are processed in the order received, subject to eligibility and available places. Submitting an application does not guarantee acceptance or funding.\n\n' +
     'The programme fee and the exact scope of full or partial funding are still being finalised. Confirmed information will be communicated before any payment is requested. Do not send money or payment details with this application.'
@@ -34,7 +34,7 @@ function createRaffiaIncubatorApplicationForm() {
   form.setShuffleQuestions(false);
 
   // Create and connect the response spreadsheet.
-  const spreadsheet = SpreadsheetApp.create('Raffia Incubator — Applications & Review');
+  const spreadsheet = SpreadsheetApp.create('Raffia Incubation and Training Program — Applications & Review');
   form.setDestination(FormApp.DestinationType.SPREADSHEET, spreadsheet.getId());
 
   // SECTION 1 — Applicant details.
