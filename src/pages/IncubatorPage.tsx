@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ViewRoute } from '../types';
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Clock3, Lightbulb,
+  ArrowLeft, ArrowRight, ArrowUpRight, Clock3, Lightbulb,
   BriefcaseBusiness, Users, Palette, Factory, Store, Boxes, Leaf,
   GraduationCap, Handshake, ChevronDown,
 } from 'lucide-react';
