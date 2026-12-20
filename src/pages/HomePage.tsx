@@ -283,25 +283,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6 relative z-10">
               <MotionReveal direction="up">
-                <span className="font-sans text-xs sm:text-sm tracking-[0.2em] text-[#C8A978] uppercase block mb-4 font-bold">
-                  RAFFIA LEGACY · ENTERPRISE DEVELOPMENT
-                </span>
-                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.02]">
-                  HAVE AN IDEA?
-                  <span className="block text-[#D17A52] font-serif italic font-normal">BUILD IT WITH RAFFIA.</span>
+                <h2 className="max-w-2xl text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.08]">
+                  Raffia Incubation and Training Program
                 </h2>
-                <p className="mt-6 max-w-xl text-base sm:text-lg text-white/75 leading-relaxed font-sans">
-                  Turn your ideas into products, services and business opportunities. The Raffia Incubation and Training Program is designed for entrepreneurs, business owners, artisans, designers and innovators ready to explore what can be built with raffia.
-                </p>
               </MotionReveal>
 
               <MotionReveal direction="up" delay={0.15}>
-                <div className="mt-7 flex flex-wrap gap-x-5 gap-y-3 text-[10px] sm:text-xs font-bold tracking-[0.14em] text-[#EAE1D1]/80 uppercase">
-                  <span>BUSINESS OWNERS</span>
-                  <span>ASPIRING ENTREPRENEURS</span>
-                  <span>ARTISANS &amp; DESIGNERS</span>
-                  <span>INNOVATORS</span>
-                </div>
                 <button
                   onClick={() => onNavigate({ type: 'incubator' })}
                   className="button mt-9 inline-flex min-h-12 items-center justify-center gap-3 bg-[#B65332] text-white hover:bg-[#C96540] px-7 py-4 text-xs sm:text-sm font-sans tracking-wider uppercase font-bold cursor-pointer transition-all"
@@ -327,14 +314,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
                     className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#11100E]/90 via-[#11100E]/15 to-transparent" />
-                  <div className="absolute top-5 left-5 px-3 py-2 bg-[#241A14]/85 border border-[#C8A978]/40 text-[#C8A978] text-[10px] font-bold tracking-[0.18em] uppercase">
-                    IDEAS INTO ENTERPRISE
-                  </div>
                   <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4 text-white">
-                    <div>
-                      <span className="block text-xs font-bold tracking-[0.18em] uppercase text-[#C8A978] mb-2">RAFFIA INCUBATION & TRAINING PROGRAM</span>
-                      <span className="block text-2xl sm:text-3xl font-black leading-tight">CREATE. DEVELOP. GROW.</span>
-                    </div>
                     <span className="shrink-0 w-11 h-11 grid place-items-center rounded-full bg-[#B65332] text-white group-hover:bg-[#C8A978] group-hover:text-[#241A14] transition-colors">
                       <ArrowUpRight size={21} />
                     </span>
