@@ -16,45 +16,6 @@ interface HomePageProps {
   onSelectProduct: (slug: string) => void;
 }
 
-// 04. THE PROJECT - 5 Vision Pillars from PDF Page 2
-const PROJECT_CATEGORIES = [
-  {
-    id: 'culture',
-    title: 'CULTURE',
-    tagline: 'Stories, traditions and identity.',
-    description: 'Stories, traditions and identity.',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg',
-  },
-  {
-    id: 'creativity',
-    title: 'CREATIVITY',
-    tagline: 'Fashion, art, design, music and performance.',
-    description: 'Fashion, art, design, music and performance.',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/9/96/Woman%27s_ceremonial_overskirt%2C_Shoowa%2C_late_19th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_cut-pile_embroidery%2C_HMA.JPG',
-  },
-  {
-    id: 'opportunity',
-    title: 'OPPORTUNITY',
-    tagline: 'Skills, markets, investment and enterprise.',
-    description: 'Skills, markets, investment and enterprise.',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg',
-  },
-  {
-    id: 'tourism',
-    title: 'TOURISM',
-    tagline: 'Experiences that give people a reason to visit and stay.',
-    description: 'Experiences that give people a reason to visit and stay.',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/9/99/Panel%2C_Bushong_people%2C_mid-20th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_openwork_embroidery%2C_and_wrapping%2C_HMA.JPG',
-  },
-  {
-    id: 'legacy',
-    title: 'LEGACY',
-    tagline: 'Knowledge and opportunities passed from one generation to the next.',
-    description: 'Knowledge and opportunities passed from one generation to the next.',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg',
-  },
-];
-
 // 05. LEGACY YEAR - 6 Programmes from PDF Page 4
 const LEGACY_STAGES = [
   {
@@ -155,7 +116,6 @@ const FESTIVAL_EVENTS = [
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct }) => {
   const [remaining, setRemaining] = useState(() => Math.max(0, festivalDate.getTime() - Date.now()));
-  const [activeProjectIdx, setActiveProjectIdx] = useState(0);
   const [activePillarWord, setActivePillarWord] = useState<string>('HISTORY');
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(null);
@@ -179,7 +139,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const currentProjectPillar = PROJECT_CATEGORIES[activeProjectIdx];
 
   const pillarDetails: Record<string, { desc: string }> = {
     HISTORY: { desc: 'Carrying history across generations of African heritage.' },
@@ -318,109 +277,75 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
         </div>
       </section>
 
-      {/* THE PROJECT: OUR VISION (PDF Page 2) */}
-      <section id="the-project" className="py-24 sm:py-32 px-6 lg:px-12 bg-[#241A14] text-[#F3EBDD] border-b border-white/10">
-        <div className="max-w-[1560px] mx-auto space-y-12">
-          {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/15 pb-8">
-            <MotionReveal direction="up">
-              <span className="font-sans text-xs tracking-widest text-[#C8A978] uppercase block mb-2 font-bold">
-                OUR VISION
-              </span>
-              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
-                FROM PALM TO PRODUCT.<br />
-                <span className="text-[#C8A978] font-serif italic font-normal">CULTURE TO COMMERCE.</span>
-              </h2>
-            </MotionReveal>
+      {/* RAFFIA ENTERPRISE INCUBATOR FEATURE */}
+      <section id="the-project" className="relative overflow-hidden bg-[#241A14] text-[#F3EBDD] border-b border-white/10">
+        <div className="max-w-[1560px] mx-auto px-6 lg:px-12 py-20 sm:py-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-6 relative z-10">
+              <MotionReveal direction="up">
+                <span className="font-sans text-xs sm:text-sm tracking-[0.2em] text-[#C8A978] uppercase block mb-4 font-bold">
+                  RAFFIA LEGACY · ENTERPRISE DEVELOPMENT
+                </span>
+                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.02]">
+                  HAVE AN IDEA?
+                  <span className="block text-[#D17A52] font-serif italic font-normal">BUILD IT WITH RAFFIA.</span>
+                </h2>
+                <p className="mt-6 max-w-xl text-base sm:text-lg text-white/75 leading-relaxed font-sans">
+                  Turn your ideas into products, services and business opportunities. The Raffia Enterprise Incubation &amp; Training Programme is designed for entrepreneurs, business owners, artisans, designers and innovators ready to explore what can be built with raffia.
+                </p>
+              </MotionReveal>
 
-            <MotionReveal direction="up" delay={0.15}>
-              <p className="max-w-md text-sm sm:text-base text-white/80 leading-relaxed font-sans">
-                To build a lasting platform that helps transform raffia heritage into culture, creativity, opportunity, tourism and legacy.
-              </p>
-            </MotionReveal>
-          </div>
-
-          {/* Interactive Visual Sequence: 5 Pillars from PDF Page 2 */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-            {/* Left Pillar Buttons */}
-            <div className="lg:col-span-5 flex flex-col justify-between space-y-3">
-              {PROJECT_CATEGORIES.map((cat, idx) => {
-                const isActive = activeProjectIdx === idx;
-                return (
-                  <button
-                    key={cat.id}
-                    onClick={() => setActiveProjectIdx(idx)}
-                    onMouseEnter={() => setActiveProjectIdx(idx)}
-                    className={`group text-left p-5 transition-all cursor-pointer border ${
-                      isActive
-                        ? 'bg-white/10 border-[#C8A978] text-white shadow-xl'
-                        : 'bg-transparent border-white/10 text-white/60 hover:border-white/30 hover:text-white'
-                    }`}
-                  >
-                    <div className="flex items-center justify-end mb-1">
-                      <ArrowUpRight
-                        size={16}
-                        className={`transition-all ${
-                          isActive ? 'text-[#C8A978] translate-x-0.5 -translate-y-0.5' : 'opacity-0 group-hover:opacity-100'
-                        }`}
-                      />
-                    </div>
-                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white font-sans">
-                      {cat.title}
-                    </h3>
-                    <p className="text-xs text-[#C8A978] font-sans mt-0.5">
-                      {cat.tagline}
-                    </p>
-                  </button>
-                );
-              })}
+              <MotionReveal direction="up" delay={0.15}>
+                <div className="mt-7 flex flex-wrap gap-x-5 gap-y-3 text-[10px] sm:text-xs font-bold tracking-[0.14em] text-[#EAE1D1]/80 uppercase">
+                  <span>BUSINESS OWNERS</span>
+                  <span>ASPIRING ENTREPRENEURS</span>
+                  <span>ARTISANS &amp; DESIGNERS</span>
+                  <span>INNOVATORS</span>
+                </div>
+                <button
+                  onClick={() => onNavigate({ type: 'incubator' })}
+                  className="button mt-9 inline-flex min-h-12 items-center justify-center gap-3 bg-[#B65332] text-white hover:bg-[#C96540] px-7 py-4 text-xs sm:text-sm font-sans tracking-wider uppercase font-bold cursor-pointer transition-all"
+                >
+                  <span>EXPLORE THE PROGRAMME</span>
+                  <ArrowUpRight size={17} />
+                </button>
+              </MotionReveal>
             </div>
 
-            {/* Right Display */}
-            <div className="lg:col-span-7 relative min-h-[420px] lg:min-h-[520px] overflow-hidden border border-white/15 bg-[#11100E] group">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentProjectPillar.id}
-                  initial={{ opacity: 0, scale: 1.05 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.5, ease: 'easeOut' }}
-                  className="absolute inset-0"
+            <div className="lg:col-span-6 relative">
+              <MotionReveal direction="none">
+                <button
+                  type="button"
+                  onClick={() => onNavigate({ type: 'incubator' })}
+                  aria-label="Explore the Raffia Enterprise Incubation and Training Programme"
+                  className="group relative block w-full aspect-[4/3] sm:aspect-[16/11] overflow-hidden border border-white/15 bg-[#11100E] text-left"
                 >
                   <img
-                    src={currentProjectPillar.image}
-                    alt={currentProjectPillar.title}
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg"
+                    alt="Raffia weaving and product craftsmanship"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-center filter brightness-[0.88] contrast-[1.05]"
+                    className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#11100E] via-[#241A14]/40 to-transparent" />
-
-                  <button
-                    onClick={() =>
-                      setLightboxImage({
-                        src: currentProjectPillar.image,
-                        title: currentProjectPillar.title,
-                        subtitle: currentProjectPillar.tagline,
-                        category: currentProjectPillar.title,
-                      })
-                    }
-                    className="absolute top-6 right-6 p-2.5 bg-black/60 hover:bg-[#B65332] text-white border border-white/20 backdrop-blur-md transition-colors cursor-pointer flex items-center gap-1.5 text-sm font-sans z-20"
-                    title="Inspect photo"
-                  >
-                    <Maximize2 size={15} />
-                    <span className="hidden sm:inline">VIEW FULL</span>
-                  </button>
-
-                  <div className="absolute bottom-8 left-8 right-8 text-white z-10">
-                    <span className="font-sans text-xs text-[#C8A978] tracking-widest uppercase block mb-1 font-bold">
-                      {currentProjectPillar.title}
-                    </span>
-                    <h4 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-sans">
-                      {currentProjectPillar.tagline}
-                    </h4>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#11100E]/90 via-[#11100E]/15 to-transparent" />
+                  <div className="absolute top-5 left-5 px-3 py-2 bg-[#241A14]/85 border border-[#C8A978]/40 text-[#C8A978] text-[10px] font-bold tracking-[0.18em] uppercase">
+                    IDEAS INTO ENTERPRISE
                   </div>
-                </motion.div>
-              </AnimatePresence>
+                  <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4 text-white">
+                    <div>
+                      <span className="block text-xs font-bold tracking-[0.18em] uppercase text-[#C8A978] mb-2">THE RAFFIA INCUBATOR</span>
+                      <span className="block text-2xl sm:text-3xl font-black leading-tight">CREATE. DEVELOP. GROW.</span>
+                    </div>
+                    <span className="shrink-0 w-11 h-11 grid place-items-center rounded-full bg-[#B65332] text-white group-hover:bg-[#C8A978] group-hover:text-[#241A14] transition-colors">
+                      <ArrowUpRight size={21} />
+                    </span>
+                  </div>
+                </button>
+              </MotionReveal>
+              <div className="grid grid-cols-3 gap-2 mt-3 text-center text-[9px] sm:text-[10px] font-bold tracking-[0.14em] uppercase text-white/65">
+                <div className="border border-white/10 py-3">PRODUCT IDEAS</div>
+                <div className="border border-white/10 py-3">PRACTICAL SKILLS</div>
+                <div className="border border-white/10 py-3">BUSINESS GROWTH</div>
+              </div>
             </div>
           </div>
         </div>
@@ -453,14 +378,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
               <motion.div
                 key={st.subtitle}
                 whileHover={{ y: -6 }}
-                onClick={() =>
+                onClick={() => {
+                  if (st.subtitle === 'Raffia Business Incubator') {
+                    onNavigate({ type: 'incubator' });
+                    return;
+                  }
                   setLightboxImage({
                     src: st.image,
                     title: st.subtitle,
                     subtitle: st.desc,
                     category: `THE LEGACY YEAR`,
-                  })
-                }
+                  });
+                }}
                 className="group bg-[#F3EBDD] border border-[#241A14]/15 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition-all cursor-pointer"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#DDD4C5]">
