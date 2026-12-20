@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { ArrowUpRight, ArrowRight, ChevronRight, Maximize2, MapPin } from 'lucide-react';
+import { motion } from 'motion/react';
+import { ArrowUpRight, ArrowRight, ChevronRight, Maximize2 } from 'lucide-react';
 import { ViewRoute, Product } from '../types';
 import { useMarketplaceData } from '../context/MarketplaceDataContext';
-import { InteractiveHeroGallery, HeroSlide } from '../components/InteractiveHeroGallery';
+import { InteractiveHeroGallery } from '../components/InteractiveHeroGallery';
 import { ProductCard } from '../components/ProductCard';
 import { ProductQuickView } from '../components/ProductQuickView';
 import { MotionReveal } from '../components/MotionReveal';
