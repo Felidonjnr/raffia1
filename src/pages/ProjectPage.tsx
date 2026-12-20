@@ -305,14 +305,18 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ initialSection = 'abou
           ].map((item) => (
             <div
               key={item.t}
-              onClick={() =>
+              onClick={() => {
+                if (item.t === 'RAFFIA BUSINESS INCUBATOR') {
+                  onNavigate({ type: 'incubator' });
+                  return;
+                }
                 setLightboxImage({
                   src: item.img,
                   title: item.t,
                   subtitle: item.d,
                   category: 'OUR PROGRAMMES',
-                })
-              }
+                });
+              }}
               className="bg-[#FAF7F2] border border-[#241A14]/15 overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer group flex flex-col justify-between"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#241A14]">
