@@ -81,7 +81,7 @@ export const LEGACY_YEAR_STAGES: LegacyYearStage[] = [
   {
     step: '04',
     title: 'BUILD',
-    program: 'Raffia Business Incubator',
+    program: 'Raffia Incubation and Training Program',
     timeframe: 'Programme 04',
     summary: 'Strong ideas become products, businesses, partnerships and livelihoods.',
     outcomes: [
