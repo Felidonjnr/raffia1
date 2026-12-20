@@ -63,6 +63,9 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ route }) => {
       title = 'The Project & The Legacy Year | Dance Ville';
       description =
         'The year-round ecosystem connecting school programmes, young innovators, design challenges, business incubators, and the Raffia Festival.';
+    } else if (route.type === 'incubator') {
+      title = 'Raffia Enterprise Incubation & Training Programme | Raffia Legacy';
+      description = 'Explore the Raffia Enterprise Incubation & Training Programme for entrepreneurs, business owners, artisans, designers and innovators developing raffia-based products and services.';
     } else if (route.type === 'festival') {
       title = 'The Raffia Festival | The Flagship Cultural Event';
       description =
