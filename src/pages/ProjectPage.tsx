@@ -288,7 +288,7 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ initialSection = 'abou
               img: 'https://upload.wikimedia.org/wikipedia/commons/9/96/Woman%27s_ceremonial_overskirt%2C_Shoowa%2C_late_19th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_cut-pile_embroidery%2C_HMA.JPG',
             },
             {
-              t: 'RAFFIA BUSINESS INCUBATOR',
+              t: 'RAFFIA INCUBATION AND TRAINING PROGRAM',
               d: 'Strong ideas become products, businesses, partnerships and livelihoods.',
               img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg',
             },
@@ -306,7 +306,7 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ initialSection = 'abou
             <div
               key={item.t}
               onClick={() => {
-                if (item.t === 'RAFFIA BUSINESS INCUBATOR') {
+                if (item.t === 'RAFFIA INCUBATION AND TRAINING PROGRAM') {
                   onNavigate({ type: 'incubator' });
                   return;
                 }
