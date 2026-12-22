@@ -61,7 +61,7 @@ export const AnalyticsPanel: React.FC<{ client: any }> = ({ client }) => {
             {value === 'today' ? 'Today' : value === '7days' ? '7 days' : value === '30days' ? '30 days' : '90 days'}
           </button>
         ))}
-        <button onClick={load} disabled={loading} className= dark-section"px-3 py-2 border bg-white text-xs inline-flex items-center gap-2 disabled:opacity-50">
+        <button onClick={load} disabled={loading} className="px-3 py-2 border bg-white text-xs inline-flex items-center gap-2 disabled:opacity-50">
           <RefreshCw size={13} className={loading ? 'animate-spin' : ''} /> Refresh
         </button>
       </div>
