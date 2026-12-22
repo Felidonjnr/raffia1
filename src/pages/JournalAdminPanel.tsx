@@ -4,7 +4,7 @@ import { JOURNAL_CATEGORIES, JournalPost, formatJournalDate, journalSlug } from 
 
 type Props = { client: any; userId?: string };
 type Draft = Partial<JournalPost> & { tagsText: string };
-const blankDraft = (): Draft => ({ title: '', slug: '', excerpt: '', body: '', category: JOURNAL_CATEGORIES[0], tags: [], tagsText: '', featured_image: '', author_name: 'Raffia Legacy Editorial', status: 'draft', published_at: '' });
+const blankDraft = (): Draft => ({ title: '', slug: '', excerpt: '', body: '', category: JOURNAL_CATEGORIES[0], tags: [], tagsText: '', featured_image: '', author_name: 'Raffia Legacy Editorial', source_name: '', source_url: '', status: 'draft', published_at: '' });
 
 export const JournalAdminPanel: React.FC<Props> = ({ client, userId }) => {
   const [posts, setPosts] = useState<JournalPost[]>([]);
@@ -70,6 +70,8 @@ export const JournalAdminPanel: React.FC<Props> = ({ client, userId }) => {
       tags: String(draft.tagsText || '').split(',').map(tag => tag.trim()).filter(Boolean),
       featured_image: String(draft.featured_image || '').trim() || null,
       author_name: String(draft.author_name || '').trim() || 'Raffia Legacy Editorial',
+      source_name: String(draft.source_name || '').trim() || null,
+      source_url: String(draft.source_url || '').trim() || null,
       status, published_at: status === 'published' ? publishedAt : draft.published_at ? publishedAt : null,
       seo_title: String(draft.seo_title || '').trim() || null,
       seo_description: String(draft.seo_description || '').trim() || null,
@@ -113,6 +115,8 @@ export const JournalAdminPanel: React.FC<Props> = ({ client, userId }) => {
             <label className="text-xs font-bold uppercase tracking-wider">Category<select className={inputClass} value={draft.category || JOURNAL_CATEGORIES[0]} onChange={e => set('category',e.target.value)}>{JOURNAL_CATEGORIES.map(item=><option key={item}>{item}</option>)}</select></label>
             <label className="text-xs font-bold uppercase tracking-wider">Author<input className={inputClass} value={draft.author_name || ''} onChange={e => set('author_name',e.target.value)}/></label>
             <label className="text-xs font-bold uppercase tracking-wider lg:col-span-2">Tags <span className="font-normal normal-case text-[#82776B]">(comma separated)</span><input className={inputClass} value={draft.tagsText || ''} onChange={e => set('tagsText',e.target.value)}/></label>
+            <label className="text-xs font-bold uppercase tracking-wider">External source / publication<input className={inputClass} value={draft.source_name || ''} onChange={e => set('source_name',e.target.value)} placeholder="Publication or organisation name"/></label>
+            <label className="text-xs font-bold uppercase tracking-wider">Source URL<input type="url" className={inputClass} value={draft.source_url || ''} onChange={e => set('source_url',e.target.value)} placeholder="https://…"/></label>
             <div className="lg:col-span-2">
               <label className="text-xs font-bold uppercase tracking-wider">Featured image</label>
               <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-center">
