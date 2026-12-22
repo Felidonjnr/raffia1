@@ -50,20 +50,12 @@ export const HERO_SLIDES: HeroSlide[] = [
 ];
 
 interface InteractiveHeroGalleryProps {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
   onExploreLegacy: () => void;
   onShopCollection: () => void;
   onGetTicket: () => void;
 }
 
 export const InteractiveHeroGallery: React.FC<InteractiveHeroGalleryProps> = ({
-  days,
-  hours,
-  minutes,
-  seconds,
   onExploreLegacy,
   onShopCollection,
   onGetTicket,
@@ -162,35 +154,14 @@ export const InteractiveHeroGallery: React.FC<InteractiveHeroGalleryProps> = ({
           </h1>
         </motion.div>
 
-        {/* Festival Countdown */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.4 }}
-          className="mb-9 w-full max-w-lg border border-white/20 bg-[#241A14]/85 p-4 shadow-2xl backdrop-blur-md sm:p-5"
+          className="max-w-2xl mb-9 text-sm sm:text-base leading-relaxed text-white/80"
         >
-          <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-3 mb-3 text-sm font-sans tracking-[0.12em] uppercase text-[#C8A978]">
-            <span className="font-bold">THE RAFFIA FESTIVAL</span>
-            <strong className="font-bold text-white">29 NOVEMBER 2026</strong>
-          </div>
-          <div className="grid grid-cols-4 gap-2 sm:gap-3 text-center text-white">
-            {[
-              { value: days, label: 'DAYS' },
-              { value: hours, label: 'HOURS' },
-              { value: minutes, label: 'MINUTES' },
-              { value: seconds, label: 'SECONDS' },
-            ].map((unit) => (
-              <div key={unit.label} className="border border-white/10 bg-white/5 p-2.5 sm:p-3">
-                <b className="block text-2xl sm:text-3xl md:text-4xl font-sans font-bold text-[#F3EBDD] tabular-nums leading-none">
-                  {String(unit.value).padStart(2, '0')}
-                </b>
-                <small className="mt-2 block text-xs sm:text-sm font-sans font-bold tracking-[0.1em] uppercase text-[#C8A978]">
-                  {unit.label}
-                </small>
-              </div>
-            ))}
-          </div>
-        </motion.div>
+          A living celebration of raffia heritage, contemporary creativity and new economic possibilities.
+        </motion.p>
 
         {/* Action CTAs */}
         <motion.div
