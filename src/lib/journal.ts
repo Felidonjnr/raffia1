@@ -23,6 +23,8 @@ export type JournalPost = {
   updated_at: string;
   seo_title?: string | null;
   seo_description?: string | null;
+  source_name?: string | null;
+  source_url?: string | null;
 };
 
 export const formatJournalDate = (value?: string | null) => {
