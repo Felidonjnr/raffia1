@@ -80,7 +80,7 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ initialSection = 'abou
       </nav>
 
       {/* ABOUT THE PROJECT (PDF Page 2) */}
-      <section id="about" className="project-block project-about py-20 px-6 sm:px-12 border-b border-[#241A14]/15 max-w-[1560px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section id= dark-section"about" className="project-block project-about py-20 px-6 sm:px-12 border-b border-[#241A14]/15 max-w-[1560px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
         <div className="lg:col-span-6 project-copy space-y-6">
           <p className="eyebrow text-xs font-sans text-[#B65332] tracking-widest uppercase font-bold">WHY RAFFIA?</p>
@@ -187,7 +187,7 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ initialSection = 'abou
               }
               className="bg-[#EAE1D1] border border-[#241A14]/15 overflow-hidden shadow-sm hover:shadow-lg transition-all cursor-pointer group"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#241A14]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#241A14] dark-section">
                 <img
                   src={item.img}
                   alt={item.t}
@@ -224,7 +224,7 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ initialSection = 'abou
             ))}
           </div>
           <div>
-            <button className="button bg-[#241A14] text-white hover:bg-[#B65332] px-6 py-3.5 text-xs font-sans uppercase font-bold cursor-pointer transition-all flex items-center gap-2" onClick={() => onNavigate({ type: 'legacy_year' })}>
+            <button className="button bg-[#241A14] text-white hover:bg-[#B65332] px-6 py-3.5 text-xs font-sans uppercase font-bold cursor-pointer transition-all flex items-center gap-2 dark-section" onClick={() => onNavigate({ type: 'legacy_year' })}>
               <span>EXPLORE THE LEGACY YEAR</span>
               <ArrowUpRight size={17} />
             </button>
@@ -319,7 +319,7 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ initialSection = 'abou
               }}
               className="bg-[#FAF7F2] border border-[#241A14]/15 overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer group flex flex-col justify-between"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#241A14]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#241A14] dark-section">
                 <img
                   src={item.img}
                   alt={item.t}
@@ -430,7 +430,7 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ initialSection = 'abou
           ))}
         </div>
 
-        <div className="p-4 bg-[#241A14] text-[#C8A978] font-sans text-xs text-center font-bold tracking-wider">
+        <div className="p-4 bg-[#241A14] text-[#C8A978] font-sans text-xs text-center font-bold tracking-wider dark-section">
           DONATE • SPONSOR AN ACTIVITY • GIVE IN-KIND • VOLUNTEER • SHARE YOUR EXPERTISE
         </div>
       </section>
