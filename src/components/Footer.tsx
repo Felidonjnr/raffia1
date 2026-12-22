@@ -158,6 +158,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   else if (item === 'The Legacy Collection') onNavigate({ type: 'collections' });
                   else if (raffiaTopics[item]) onNavigate({ type: 'raffia', topicSlug: raffiaTopics[item] });
                   else if (item === 'People & Makers' || item === 'Meet the Makers') onNavigate({ type: 'makers' });
+                  else if (item === 'Journal') onNavigate({ type: 'journal' });
                   else if (exploreSections[item]) onNavigate({ type: 'explore', section: exploreSections[item] });
                   else if (item === 'Sell With Us') onNavigate({ type: 'get_involved', section: 'maker' });
                   else if (involvement[item]) onNavigate({ type: 'get_involved', section: involvement[item] });
