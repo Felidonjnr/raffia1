@@ -104,7 +104,7 @@ export const FestivalPage: React.FC<FestivalPageProps> = ({ onNavigate }) => {
   return (
     <div className="min-h-screen bg-[#FAF7F2] pb-28">
       {/* Dark Hero Section for High Event Energy */}
-      <section className="relative bg-[#1F1A17] text-[#FAF7F2] pt-12 pb-24 px-6 lg:px-12 border-b border-[#FAF7F2]/10 overflow-hidden">
+      <section className="relative bg-[#1F1A17] text-[#FAF7F2] dark-section pt-12 pb-24 px-6 lg:px-12 border-b border-[#FAF7F2]/10 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
             src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg"
@@ -277,7 +277,7 @@ export const FestivalPage: React.FC<FestivalPageProps> = ({ onNavigate }) => {
       </section>
 
       <section className="max-w-[1440px] mx-auto px-6 lg:px-12 pt-20">
-        <div className="bg-[#181513] text-[#FAF7F2] p-8 sm:p-14 text-center max-w-4xl mx-auto shadow-2xl">
+        <div className="bg-[#181513] text-[#FAF7F2] dark-section p-8 sm:p-14 text-center max-w-4xl mx-auto shadow-2xl">
           <span className="text-xs font-mono uppercase tracking-widest text-[#C8B28B] block mb-3 font-bold">
             RAFFIA FESTIVAL 2027
           </span>
