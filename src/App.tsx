@@ -35,7 +35,7 @@ const comingSoon = (title: string, subtitle?: string): ViewRoute => ({
 });
 
 function routeFromHash(hash: string): ViewRoute {
-  const pathname = window.location.pathname.replace(/\\/+$/, '') || '/';
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
   if (pathname === '/journal') return { type: 'journal' };
   if (pathname.startsWith('/journal/')) return { type: 'journal', slug: decodeURIComponent(pathname.slice('/journal/'.length)) };
   if (new URLSearchParams(window.location.search).get('auth') === 'recovery') return { type: 'admin' } as ViewRoute;
