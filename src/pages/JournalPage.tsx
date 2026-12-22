@@ -128,7 +128,7 @@ export const JournalPage: React.FC<Props> = ({ slug, onNavigate }) => {
       <style>{`.journal-prose{color:#34291f;font-size:1.08rem;line-height:1.9}.journal-prose p{margin:0 0 1.55rem}.journal-prose h2{font-size:clamp(1.7rem,4vw,2.35rem);font-weight:800;line-height:1.2;margin:2.5rem 0 1rem;color:#211710}.journal-prose h3{font-size:1.45rem;font-weight:750;line-height:1.3;margin:2rem 0 .8rem;color:#211710}.journal-prose ul,.journal-prose ol{padding-left:1.5rem;margin:0 0 1.6rem}.journal-prose li{padding-left:.35rem;margin:.45rem 0}.journal-prose ul{list-style:disc}.journal-prose ol{list-style:decimal}`}</style>
       {loading ? <div className="mx-auto max-w-4xl px-6 py-32 text-center text-[#73695E]">Loading story…</div> : article ? (
         <>
-          <header className="relative overflow-hidden bg-[#211710] text-white">
+          <header className="relative overflow-hidden bg-[#211710] text-white dark-section">
             <div className="mx-auto max-w-[1100px] px-6 pb-14 pt-12 sm:pb-20 sm:pt-16">
               <button onClick={() => onNavigate({ type: 'journal' })} className="mb-10 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#D6B985]"><ArrowLeft size={15}/> Back to Journal</button>
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#D6B985]">{article.category}</p>
