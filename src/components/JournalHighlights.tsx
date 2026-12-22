@@ -25,8 +25,6 @@ export const JournalHighlights: React.FC<{ onNavigate: (route: ViewRoute) => voi
     return () => { active = false; };
   }, []);
 
-  if (!loading && posts.length === 0) return null;
-
   return (
     <section className="bg-[#F3EBDD] border-b border-[#241A14]/15 px-6 py-20 sm:py-28 lg:px-12">
       <div className="mx-auto max-w-[1560px]">
@@ -42,6 +40,8 @@ export const JournalHighlights: React.FC<{ onNavigate: (route: ViewRoute) => voi
         </div>
         {loading ? (
           <div className="grid gap-5 md:grid-cols-3">{[0,1,2].map(i => <div key={i} className="aspect-[5/4] animate-pulse bg-[#E5DACA]"/>)}</div>
+        ) : posts.length === 0 ? (
+          <div className="border border-[#241A14]/15 bg-[#EAE1D1] px-7 py-10 sm:px-10"><p className="text-xl font-bold text-[#241A14]">The next story is being prepared.</p><p className="mt-2 max-w-xl text-sm leading-relaxed text-[#73695E]">Check back for updates, conversations and discoveries from across the raffia world.</p></div>
         ) : (
           <div className="grid gap-6 md:grid-cols-3">
             {posts.map((post, index) => (
