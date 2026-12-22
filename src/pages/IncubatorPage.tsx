@@ -132,10 +132,10 @@ export const IncubatorPage: React.FC<IncubatorPageProps> = ({ onNavigate }) => {
             <ArrowLeft size={16} /> Return to Homepage
           </button>
           <div className="max-w-4xl">
-            <p className="text-xs sm:text-sm font-bold tracking-[0.24em] uppercase text-[#C8A978] mb-5">RAFFIA LEGACY · INCUBATION & TRAINING PROGRAM</p>
-            <h1 className="text-5xl sm:text-7xl lg:text-[6.5rem] font-black leading-[0.91] tracking-[-0.045em]">
-              HAVE AN IDEA?
-              <span className="block text-[#D17A52] font-serif italic font-normal tracking-[-0.03em]">BUILD IT WITH RAFFIA.</span>
+            <p className="text-xs sm:text-sm font-bold tracking-[0.24em] uppercase text-[#C8A978] mb-5">RAFFIA LEGACY PROJECT</p>
+            <h1 className="max-w-4xl text-4xl sm:text-6xl lg:text-[5.5rem] font-black leading-[0.98] tracking-[-0.04em]">
+              RAFFIA INCUBATION
+              <span className="block text-[#D17A52] font-serif italic font-normal tracking-[-0.03em]">AND TRAINING PROGRAM.</span>
             </h1>
             <p className="max-w-2xl mt-7 text-base sm:text-xl text-white/85 leading-relaxed">
               The Raffia Incubation and Training Program is an opportunity for business owners, aspiring entrepreneurs, artisans and innovators to develop products, services and businesses around the possibilities of raffia.
@@ -145,7 +145,7 @@ export const IncubatorPage: React.FC<IncubatorPageProps> = ({ onNavigate }) => {
                 onClick={() => document.getElementById('funding-options')?.scrollIntoView({ behavior: 'smooth' })}
                 className="inline-flex min-h-13 items-center justify-center gap-2 px-7 py-4 bg-[#B65332] text-white text-xs sm:text-sm font-bold tracking-wider hover:bg-[#C96540] transition-colors"
               >
-                EXPLORE APPLICATION OPTIONS <ArrowRight size={17} />
+                VIEW PARTICIPATION OPTIONS <ArrowRight size={17} />
               </button>
               <button
                 onClick={() => document.getElementById('programme')?.scrollIntoView({ behavior: 'smooth' })}
@@ -281,10 +281,12 @@ export const IncubatorPage: React.FC<IncubatorPageProps> = ({ onNavigate }) => {
                 <p className="text-sm font-semibold text-[#241A14] leading-relaxed">{option.summary}</p>
                 <p className="text-sm text-[#73695E] leading-relaxed mt-4 flex-1">{option.detail}</p>
                 <button
-                  onClick={() => choosePath(option.id)}
-                  className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 px-5 py-3 bg-[#241A14] text-white text-xs font-bold tracking-wider hover:bg-[#B65332] transition-colors dark-section"
+                  onClick={() => GOOGLE_FORM_URL && choosePath(option.id)}
+                  disabled={!GOOGLE_FORM_URL}
+                  aria-disabled={!GOOGLE_FORM_URL}
+                  className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 px-5 py-3 bg-[#241A14] text-white text-xs font-bold tracking-wider hover:bg-[#B65332] transition-colors disabled:cursor-not-allowed disabled:opacity-60 dark-section"
                 >
-                  {option.action} <ArrowUpRight size={16} />
+                  {GOOGLE_FORM_URL ? option.action : 'APPLICATIONS NOT OPEN'} <ArrowUpRight size={16} />
                 </button>
               </article>
             ))}
@@ -306,10 +308,10 @@ export const IncubatorPage: React.FC<IncubatorPageProps> = ({ onNavigate }) => {
       <section id="application-form" className="scroll-mt-24 py-20 sm:py-28 px-6 sm:px-12">
         <div className="max-w-[1100px] mx-auto bg-white border border-[#241A14]/10 shadow-sm">
           <div className="p-7 sm:p-12 bg-[#241A14] text-[#F3EBDD] dark-section">
-            <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#C8A978] mb-3">TAKE THE NEXT STEP</p>
-            <h2 className="text-3xl sm:text-5xl font-black leading-tight">START YOUR APPLICATION.</h2>
+            <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#C8A978] mb-3">APPLICATION INFORMATION</p>
+            <h2 className="text-3xl sm:text-5xl font-black leading-tight">{GOOGLE_FORM_URL ? 'APPLICATIONS ARE OPEN.' : 'APPLICATIONS HAVE NOT OPENED YET.'}</h2>
             <p className="max-w-2xl mt-5 text-sm sm:text-base text-white/75 leading-relaxed">
-              Complete the online application and tell us what you want to build with raffia. You will choose your funding pathway at the start of the form.
+              {GOOGLE_FORM_URL ? 'Use the official application form to submit your details and select your funding pathway.' : 'The programme structure is being prepared. The official application link, confirmed fee, schedule and participation details will be published here when registration opens.'}
             </p>
           </div>
           <div className="p-7 sm:p-12">
@@ -343,10 +345,8 @@ export const IncubatorPage: React.FC<IncubatorPageProps> = ({ onNavigate }) => {
               </a>
             ) : (
               <div role="status" className="p-5 bg-[#F3EBDD] border border-[#241A14]/10">
-                <p className="font-bold">The Google application form link will appear here when registration opens.</p>
-                <p className="text-sm text-[#73695E] mt-2 leading-relaxed">
-                  The application page is structured for one Google Form with a funding-pathway question and conditional follow-up sections. The form URL has not yet been connected.
-                </p>
+                <p className="font-bold">Registration is not yet open.</p>
+                <p className="text-sm text-[#73695E] mt-2 leading-relaxed">The official application form and confirmed programme information will be published here once they are ready. Please do not send payment to unofficial accounts.</p>
               </div>
             )}
             <p className="text-xs text-[#8A8177] mt-5 leading-relaxed">
@@ -384,10 +384,10 @@ export const IncubatorPage: React.FC<IncubatorPageProps> = ({ onNavigate }) => {
       {/* Closing CTA */}
       <section className="py-20 sm:py-28 px-6 sm:px-12 bg-[#241A14] text-[#F3EBDD] dark-section text-center">
         <div className="max-w-4xl mx-auto">
-          <p className="text-xs font-bold tracking-[0.22em] uppercase text-[#C8A978] mb-4">YOUR IDEA COULD BE THE NEXT POSSIBILITY</p>
-          <h2 className="text-4xl sm:text-6xl font-black leading-tight">WHAT WILL YOU BUILD WITH RAFFIA?</h2>
+          <p className="text-xs font-bold tracking-[0.22em] uppercase text-[#C8A978] mb-4">RAFFIA HERITAGE. NEW POSSIBILITIES.</p>
+          <h2 className="text-4xl sm:text-6xl font-black leading-tight">DEVELOP SKILLS. CREATE VALUE. BUILD ENTERPRISE.</h2>
           <p className="max-w-2xl mx-auto mt-6 text-sm sm:text-lg text-white/70 leading-relaxed">
-            Explore the opportunities, choose your participation pathway and take the first step towards developing your raffia-based venture.
+            Learn about the programme and check this page for the official application announcement.
           </p>
           <button
             onClick={() => document.getElementById('funding-options')?.scrollIntoView({ behavior: 'smooth' })}
