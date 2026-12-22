@@ -94,11 +94,11 @@ export const LegacyYearPage: React.FC<LegacyYearPageProps> = ({ onNavigate }) =>
       </section>
 
       {/* Deep Stage Inspection Card */}
-      <section className="max-w-[1440px] mx-auto px-6 lg:px-12 pt-12">
+      <section className= dark-section"max-w-[1440px] mx-auto px-6 lg:px-12 pt-12">
         <div className="bg-[#FAF7F2] border border-[#181513]/15 p-6 sm:p-12 shadow-sm space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Stage Photography */}
-            <div className="lg:col-span-6 relative aspect-[16/11] overflow-hidden bg-[#241A14] border border-[#181513]/15 shadow-lg group">
+            <div className="lg:col-span-6 relative aspect-[16/11] overflow-hidden bg-[#241A14] border border-[#181513]/15 shadow-lg group dark-section">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeStage.step}
@@ -115,7 +115,7 @@ export const LegacyYearPage: React.FC<LegacyYearPageProps> = ({ onNavigate }) =>
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#181513]/85 via-transparent to-transparent" />
-                  <div className="absolute top-4 left-4 px-2.5 py-1 bg-[#181513] text-[#C8B28B] font-mono text-xs font-bold">
+                  <div className="absolute top-4 left-4 px-2.5 py-1 bg-[#181513] text-[#C8B28B] font-mono text-xs font-bold dark-section">
                     PROGRAMME {activeStage.step}
                   </div>
                   <button
@@ -211,14 +211,14 @@ export const LegacyYearPage: React.FC<LegacyYearPageProps> = ({ onNavigate }) =>
                     selectedStageIdx === idx ? 'border-[#B84A28] ring-1 ring-[#B84A28]' : 'border-[#181513]/15'
                   }`}
                 >
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#241A14]">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#241A14] dark-section">
                     <img
                       src={sImg}
                       alt={s.program}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute top-2 left-2 px-2 py-0.5 bg-[#181513] text-[#C8B28B] text-xs font-mono font-bold">
+                    <div className="absolute top-2 left-2 px-2 py-0.5 bg-[#181513] text-[#C8B28B] text-xs font-mono font-bold dark-section">
                       {s.step}
                     </div>
                   </div>
