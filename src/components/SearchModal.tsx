@@ -41,8 +41,6 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   const q = query.trim().toLowerCase();
 
   useEffect(() => {
@@ -57,6 +55,8 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     loadJournal();
     return () => { active = false; };
   }, [q]);
+
+  if (!isOpen) return null;
 
   const matchedProducts = q
     ? PRODUCTS.filter(
