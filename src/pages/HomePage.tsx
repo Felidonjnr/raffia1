@@ -244,10 +244,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
               </div>
             </MotionReveal>
 
-            <MotionReveal direction="up" delay={0.35}>
+            <MotionReveal direction= dark-section"up" delay={0.35}>
               <button
                 onClick={() => scrollToSection('the-project')}
-                className="button bg-[#241A14] text-white hover:bg-[#B65332] px-7 py-4 text-sm font-sans tracking-wider uppercase font-bold cursor-pointer transition-all flex items-center gap-2 mt-4"
+                className="button bg-[#241A14] text-white hover:bg-[#B65332] px-7 py-4 text-sm font-sans tracking-wider uppercase font-bold cursor-pointer transition-all flex items-center gap-2 mt-4 dark-section"
               >
                 <span>OUR VISION</span>
                 <ArrowRight size={16} />
@@ -285,7 +285,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
                   type="button"
                   onClick={() => onNavigate({ type: 'incubator' })}
                   aria-label="Explore the Raffia Incubation and Training Program"
-                  className="group relative block w-full aspect-[4/3] sm:aspect-[16/11] overflow-hidden border border-white/15 bg-[#11100E] text-left"
+                  className="group relative block w-full aspect-[4/3] sm:aspect-[16/11] overflow-hidden border border-white/15 bg-[#11100E] text-left dark-section"
                 >
                   <img
                     src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg"
@@ -429,7 +429,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
             ))}
           </div>
 
-          <div className="p-6 bg-[#241A14] text-[#F3EBDD] text-center border border-[#C8A978]/30">
+          <div className="p-6 bg-[#241A14] text-[#F3EBDD] text-center border border-[#C8A978]/30 dark-section">
             <p className="font-sans text-xs uppercase tracking-widest text-[#C8A978] mb-1 font-bold">THE GOAL IS SIMPLE</p>
             <p className="font-editorial text-xl sm:text-2xl font-light text-white">
               Create value from what we already have—and open the door to what is possible.
@@ -454,7 +454,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
             <MotionReveal direction="up" delay={0.15}>
               <button
                 onClick={() => onNavigate({ type: 'marketplace' })}
-                className="button bg-[#241A14] text-white hover:bg-[#B65332] px-7 py-4 text-sm font-sans tracking-wider uppercase font-bold cursor-pointer transition-all flex items-center gap-2"
+                className="button bg-[#241A14] text-white hover:bg-[#B65332] px-7 py-4 text-sm font-sans tracking-wider uppercase font-bold cursor-pointer transition-all flex items-center gap-2 dark-section"
               >
                 <span>EXPLORE MARKETPLACE</span>
                 <ArrowRight size={16} />
@@ -530,7 +530,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
           </div>
 
           {/* PDF Page 8: Ways to give */}
-          <div className="p-5 bg-[#241A14] text-[#C8A978] font-sans text-sm text-center font-bold tracking-wider">
+          <div className="p-5 bg-[#241A14] text-[#C8A978] font-sans text-sm text-center font-bold tracking-wider dark-section">
             DONATE • SPONSOR AN ACTIVITY • GIVE IN-KIND • VOLUNTEER • SHARE YOUR EXPERTISE
           </div>
         </div>
