@@ -85,7 +85,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </p>
                 <button
                   onClick={() => setIsCartOpen(false)}
-                  className="px-6 py-3 bg-[#181513] text-[#FAF7F2] text-xs uppercase tracking-widest hover:bg-[#B84A28] transition-colors cursor-pointer"
+                  className="px-6 py-3 bg-[#181513] text-[#FAF7F2] text-xs uppercase tracking-widest hover:bg-[#B84A28] transition-colors cursor-pointer dark-section"
                 >
                   Explore Marketplace
                 </button>
@@ -202,7 +202,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
               <button
                 onClick={handleCheckoutClick}
-                className="w-full py-4 bg-[#181513] text-[#FAF7F2] text-xs font-medium uppercase tracking-widest hover:bg-[#B84A28] transition-colors flex items-center justify-center gap-3 cursor-pointer group shadow-sm font-mono"
+                className="w-full py-4 bg-[#181513] text-[#FAF7F2] text-xs font-medium uppercase tracking-widest hover:bg-[#B84A28] transition-colors flex items-center justify-center gap-3 cursor-pointer group shadow-sm font-mono dark-section"
               >
                 <span>Proceed to Checkout</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
