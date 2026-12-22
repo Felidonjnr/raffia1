@@ -90,8 +90,8 @@ const faqs = [
     answer: 'The scope of full and partial funding is still being finalised. The organisers will clearly communicate what any approved support covers before applicants accept a place.',
   },
   {
-    question: 'How are applications and funding requests considered?',
-    answer: 'Applications are handled in the order they are received, subject to eligibility and available places. Submitting early does not automatically guarantee acceptance or funding.',
+    question: 'How will applications and funding requests be considered?',
+    answer: 'When registration opens, applications will be reviewed in the order received, subject to eligibility and available places. Applying early will not automatically guarantee acceptance or funding.',
   },
   {
     question: 'When and where will the programme take place?',
@@ -244,7 +244,7 @@ export const IncubatorPage: React.FC<IncubatorPageProps> = ({ onNavigate }) => {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border-y border-white/15">
             {[
-              ['01', 'APPLY', 'Share your background, your idea and the pathway you want to apply through.'],
+              ['01', 'APPLICATIONS OPEN', 'When registration opens, submit your background, idea and preferred participation pathway.'],
               ['02', 'CONNECT', 'The programme team reviews applications in the order received and contacts eligible applicants as places allow.'],
               ['03', 'DEVELOP', 'Explore training, practical development and business-building activities as confirmed by the programme.'],
               ['04', 'MOVE FORWARD', 'Build a clearer pathway towards testing, presenting or growing your raffia-based venture.'],
