@@ -263,7 +263,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ activeTab, onClose, onNaviga
         </div>
 
         {/* Right Side: Large Contextual Image Showcase */}
-        <div className="lg:col-span-5 relative hidden lg:block rounded-xs overflow-hidden border border-white/10 min-h-[380px] bg-[#11100E]">
+        <div className="lg:col-span-5 relative hidden lg:block rounded-xs overflow-hidden border border-white/10 min-h-[380px] bg-[#11100E] dark-section">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeImage}
