@@ -241,7 +241,8 @@ export default function App() {
                 currentRoute.type !== 'incubator' &&
                 currentRoute.type !== 'legacy_year' &&
                 currentRoute.type !== 'raffia' &&
-                currentRoute.type !== 'explore' &&\n                currentRoute.type !== 'journal' && (
+                currentRoute.type !== 'explore' &&
+                currentRoute.type !== 'journal' && (
                   <ComingSoon
                     title={('title' in currentRoute && currentRoute.title) || 'The Project'}
                     subtitle={('subtitle' in currentRoute && currentRoute.subtitle) || 'This section is currently being prepared for the upcoming launch.'}
