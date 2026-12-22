@@ -77,17 +77,6 @@ export const LEGACY_YEAR_STAGES: LegacyYearStage[] = [
       'Showcasing products and opportunities created throughout the year',
     ],
   },
-  {
-    step: '04',
-    title: 'PASS IT ON',
-    program: 'The Next Legacy Year',
-    timeframe: 'Cycle Continues',
-    summary: 'New students, artisans, designers and entrepreneurs enter the ecosystem. The cycle continues.',
-    outcomes: [
-      'New students, artisans, designers and entrepreneurs enter the ecosystem',
-      'The continuous cycle of generational transfer',
-    ],
-  },
 ];
 
 export const FESTIVAL_EXPERIENCES: FestivalExperience[] = [
