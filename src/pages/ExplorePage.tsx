@@ -96,7 +96,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({ section, onNavigate })
                 onClick={() => item.slug === 'journal' ? onNavigate({ type: 'journal' }) : onNavigate({ type: 'explore', section: item.slug })}
                 className={`group text-left min-h-[250px] p-7 sm:p-8 border transition-all flex flex-col justify-between cursor-pointer ${isActive ? 'bg-[#241A14] text-white border-[#C8A978]' : 'bg-[#EAE1D1] border-[#241A14]/15 hover:border-[#B65332]/60'}`}
               >
-                <div className="flex items-start justify-between">
+                <div className= dark-section"flex items-start justify-between">
                   <span className={`text-sm tracking-[0.18em] uppercase font-bold ${isActive ? 'text-[#C8A978]' : 'text-[#B65332]'}`}>0{index + 1}</span>
                   <Icon size={22} className={isActive ? 'text-[#C8A978]' : 'text-[#B65332]'} />
                 </div>
@@ -113,7 +113,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({ section, onNavigate })
         </div>
       </section>
 
-      <section className="bg-[#11100E] text-white py-20 sm:py-28 px-6 lg:px-12">
+      <section className="bg-[#11100E] text-white py-20 sm:py-28 px-6 lg:px-12 dark-section">
         <div className="max-w-[1560px] mx-auto grid lg:grid-cols-2 gap-12 items-end">
           <div>
             <span className="text-sm tracking-[0.2em] uppercase font-bold text-[#C8A978]">WHAT WE LEARN. WHAT WE CREATE.</span>
