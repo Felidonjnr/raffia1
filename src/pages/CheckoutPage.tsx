@@ -109,7 +109,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigate }) => {
         {items.length===0 ? (
           <div className="p-16 text-center bg-[#F4EFEA] border border-[#181513]/10 max-w-xl mx-auto space-y-4">
             <p className="font-editorial text-3xl">Your bag is currently empty</p>
-            <button onClick={()=>onNavigate({type:'marketplace'})} className="px-6 py-3 bg-[#181513] text-white text-xs uppercase tracking-widest">Explore Marketplace</button>
+            <button onClick={()=>onNavigate({type:'marketplace'})} className="px-6 py-3 bg-[#181513] text-white text-xs uppercase tracking-widest dark-section">Explore Marketplace</button>
           </div>
         ) : (
           <form onSubmit={submit} className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
