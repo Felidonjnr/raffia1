@@ -293,7 +293,7 @@ export const AdminOperationsPanel: React.FC<{ client: any; section: AdminOperati
 
     {editor && <div className="fixed inset-0 z-[120] bg-black/60 p-4 flex items-center justify-center overflow-y-auto">
       <form onSubmit={save} className="my-auto w-full max-w-3xl max-h-[92vh] overflow-y-auto bg-[#FAF7F2] shadow-2xl">
-        <div className="sticky top-0 z-10 bg-[#211D1A] text-white px-5 py-4 flex items-center justify-between">
+        <div className="sticky top-0 z-10 bg-[#211D1A] text-white px-5 py-4 flex items-center justify-between dark-section">
           <div><p className="text-[10px] uppercase tracking-[0.2em] text-[#D7A98F]">Admin Studio</p><h3 className="text-xl font-semibold">{editor.id ? 'Edit record' : 'Create record'}</h3></div>
           <button type="button" onClick={() => setEditor(null)} className="p-2 hover:bg-white/10"><X size={18}/></button>
         </div>
