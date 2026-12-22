@@ -164,7 +164,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
 
       {/* Full-Screen Visual Mobile Navigation */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 bg-[#11100E] text-[#F3EBDD] flex flex-col justify-between p-6 sm:p-10 overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-[#11100E] text-[#F3EBDD] flex flex-col justify-between p-6 sm:p-10 overflow-y-auto dark-section">
           {/* Mobile Top Bar */}
           <div className="flex items-center justify-between border-b border-white/10 pb-5">
             <button
