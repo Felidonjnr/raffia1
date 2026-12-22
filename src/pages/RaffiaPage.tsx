@@ -27,7 +27,7 @@ export const RaffiaPage: React.FC<RaffiaPageProps> = ({ topicSlug, onNavigate })
 
   return (
     <div className="min-h-screen bg-[#F3EBDD] text-[#11100E]">
-      <section className="relative min-h-[70vh] flex items-end overflow-hidden bg-[#11100E] text-white">
+      <section className="relative min-h-[70vh] flex items-end overflow-hidden bg-[#11100E] text-white dark-section">
         <img src={HERO_IMAGE} alt="Artisan working with raffia" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover opacity-45" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#11100E] via-[#241A14]/65 to-[#11100E]/20" />
         <div className="relative z-10 max-w-[1560px] w-full mx-auto px-6 lg:px-12 py-20 sm:py-28">
@@ -55,7 +55,7 @@ export const RaffiaPage: React.FC<RaffiaPageProps> = ({ topicSlug, onNavigate })
           </div>
 
           {activeTopic && (
-            <div className="mb-10 p-7 sm:p-10 bg-[#241A14] text-[#F3EBDD] border border-[#C8A978]/30">
+            <div className="mb-10 p-7 sm:p-10 bg-[#241A14] text-[#F3EBDD] dark-section border border-[#C8A978]/30">
               <span className="text-sm tracking-widest uppercase text-[#C8A978] font-bold font-sans">{activeTopic.kicker}</span>
               <h3 className="mt-2 text-3xl sm:text-5xl font-extrabold">{activeTopic.title}</h3>
               <p className="mt-4 max-w-3xl text-base sm:text-lg text-white/80 leading-relaxed font-sans">{activeTopic.desc}</p>
