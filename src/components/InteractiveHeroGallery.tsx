@@ -110,7 +110,7 @@ export const InteractiveHeroGallery: React.FC<InteractiveHeroGalleryProps> = ({
 
   return (
     <div
-      className="relative w-full min-h-[92vh] lg:min-h-screen flex items-center justify-center overflow-hidden bg-[#11100E] select-none"
+      className="relative w-full min-h-[92vh] lg:min-h-screen flex items-center justify-center overflow-hidden bg-[#11100E] select-none dark-section"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
