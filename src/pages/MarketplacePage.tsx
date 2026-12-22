@@ -150,7 +150,7 @@ export const MarketplacePage: React.FC<MarketplacePageProps> = ({
               ))}
             </div>
 
-            <div className= dark-section"flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <label className="flex min-h-11 min-w-[210px] flex-1 items-center gap-2 border border-[#181513]/20 bg-white/60 px-3 sm:flex-none">
                 <Search size={17} className="shrink-0 text-[#8C7355]" />
                 <input
