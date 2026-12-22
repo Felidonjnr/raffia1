@@ -39,13 +39,6 @@ const LEGACY_STAGES = [
     image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg',
     timeframe: 'PROGRAMME 03',
   },
-  {
-    title: 'PASS IT ON',
-    subtitle: 'The Next Legacy Year',
-    desc: 'New students, artisans, designers and entrepreneurs enter the ecosystem. The cycle continues.',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Raffia_hand_bag.jpg/1000px-Raffia_hand_bag.jpg',
-    timeframe: 'PROGRAMME 04',
-  },
 ];
 
 // 08. FESTIVAL - 8 Experiences from PDF Page 3
@@ -333,7 +326,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
             </MotionReveal>
             <MotionReveal direction="up" delay={0.15}>
               <p className="max-w-md text-sm sm:text-base text-[#73695E] leading-relaxed font-sans">
-                The strongest part of the Raffia Legacy Project is what happens before and after the festival. Four connected programmes create a continuous journey.
+                The strongest part of the Raffia Legacy Project is what happens before and after the festival. Three connected programmes create a continuous journey.
               </p>
             </MotionReveal>
           </div>
