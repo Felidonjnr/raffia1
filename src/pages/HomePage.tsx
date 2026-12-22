@@ -244,7 +244,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
               </div>
             </MotionReveal>
 
-            <MotionReveal direction= dark-section"up" delay={0.35}>
+            <MotionReveal direction="up" delay={0.35}>
               <button
                 onClick={() => scrollToSection('the-project')}
                 className="button bg-[#241A14] text-white hover:bg-[#B65332] px-7 py-4 text-sm font-sans tracking-wider uppercase font-bold cursor-pointer transition-all flex items-center gap-2 mt-4 dark-section"
