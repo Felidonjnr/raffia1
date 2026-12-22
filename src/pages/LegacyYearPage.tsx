@@ -94,7 +94,7 @@ export const LegacyYearPage: React.FC<LegacyYearPageProps> = ({ onNavigate }) =>
       </section>
 
       {/* Deep Stage Inspection Card */}
-      <section className= dark-section"max-w-[1440px] mx-auto px-6 lg:px-12 pt-12">
+      <section className="max-w-[1440px] mx-auto px-6 lg:px-12 pt-12">
         <div className="bg-[#FAF7F2] border border-[#181513]/15 p-6 sm:p-12 shadow-sm space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Stage Photography */}
