@@ -527,7 +527,7 @@ export const AdminDashboard: React.FC<{ onNavigate: (route: ViewRoute) => void }
               <button
                 type="button"
                 onClick={copySqlMigration}
-                className="px-3.5 py-2 bg-[#181513] text-white hover:bg-[#B84A28] transition-colors font-sans text-xs uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer"
+                className="px-3.5 py-2 bg-[#181513] text-white hover:bg-[#B84A28] transition-colors font-sans text-xs uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer dark-section"
               >
                 {copiedSql ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
                 <span>{copiedSql ? 'Copied to Clipboard!' : 'Copy SQL Schema Script'}</span>
@@ -600,7 +600,7 @@ export const AdminDashboard: React.FC<{ onNavigate: (route: ViewRoute) => void }
           </div>
           <div className="flex gap-3 justify-center">
             <button type="button" onClick={() => onNavigate({ type: 'home' })} className="px-5 py-3 border border-[#181513]/20 text-xs font-sans uppercase tracking-wider cursor-pointer">Return to Storefront</button>
-            <button type="button" onClick={signOut} className="px-5 py-3 bg-[#181513] text-white text-xs font-sans uppercase tracking-wider cursor-pointer">Sign Out</button>
+            <button type="button" onClick={signOut} className="px-5 py-3 bg-[#181513] text-white text-xs font-sans uppercase tracking-wider cursor-pointer dark-section">Sign Out</button>
           </div>
         </div>
       </div>
@@ -639,12 +639,12 @@ export const AdminDashboard: React.FC<{ onNavigate: (route: ViewRoute) => void }
             <form onSubmit={saveNewPassword} className="space-y-4">
               <label className="block"><span className="text-xs uppercase tracking-wider text-[#57524E] font-sans">New Password</span><input type="password" value={authPassword} onChange={(e) => setAuthPassword(e.target.value)} placeholder="At least 8 characters" className="w-full p-3 border border-[#181513]/15 mt-1 font-sans text-sm bg-white" minLength={8} required /></label>
               <label className="block"><span className="text-xs uppercase tracking-wider text-[#57524E] font-sans">Confirm New Password</span><input type="password" value={authConfirmPassword} onChange={(e) => setAuthConfirmPassword(e.target.value)} placeholder="Enter it again" className="w-full p-3 border border-[#181513]/15 mt-1 font-sans text-sm bg-white" minLength={8} required /></label>
-              <button type="submit" className="w-full py-3.5 bg-[#181513] hover:bg-[#B84A28] text-white text-xs font-sans uppercase tracking-widest font-bold cursor-pointer">Save New Password</button>
+              <button type="submit" className="w-full py-3.5 bg-[#181513] hover:bg-[#B84A28] text-white text-xs font-sans uppercase tracking-widest font-bold cursor-pointer dark-section">Save New Password</button>
             </form>
           ) : authView === 'forgot' ? (
             <form onSubmit={sendPasswordReset} className="space-y-4">
               <label className="block"><span className="text-xs uppercase tracking-wider text-[#57524E] font-sans">Admin Email Address</span><input type="email" value={authEmail} onChange={(e) => setAuthEmail(e.target.value)} placeholder="you@example.com" className="w-full p-3 border border-[#181513]/15 mt-1 font-sans text-sm bg-white" required /></label>
-              <button type="submit" className="w-full py-3.5 bg-[#181513] hover:bg-[#B84A28] text-white text-xs font-sans uppercase tracking-widest font-bold cursor-pointer">Send Reset Link</button>
+              <button type="submit" className="w-full py-3.5 bg-[#181513] hover:bg-[#B84A28] text-white text-xs font-sans uppercase tracking-widest font-bold cursor-pointer dark-section">Send Reset Link</button>
             </form>
           ) : (
             <form onSubmit={authMode === 'signin' ? signIn : requestAccess} className="space-y-4">
@@ -652,7 +652,7 @@ export const AdminDashboard: React.FC<{ onNavigate: (route: ViewRoute) => void }
               <label className="block"><span className="text-xs uppercase tracking-wider text-[#57524E] font-sans">Email Address</span><input type="email" value={authEmail} onChange={(e) => setAuthEmail(e.target.value)} placeholder="you@example.com" className="w-full p-3 border border-[#181513]/15 mt-1 font-sans text-sm bg-white" required /></label>
               <label className="block"><span className="text-xs uppercase tracking-wider text-[#57524E] font-sans">Password</span><input type="password" value={authPassword} onChange={(e) => setAuthPassword(e.target.value)} placeholder="At least 8 characters" className="w-full p-3 border border-[#181513]/15 mt-1 font-sans text-sm bg-white" minLength={8} required /></label>
               {authMode === 'request' && <label className="block"><span className="text-xs uppercase tracking-wider text-[#57524E] font-sans">Confirm Password</span><input type="password" value={authConfirmPassword} onChange={(e) => setAuthConfirmPassword(e.target.value)} placeholder="Repeat your password" className="w-full p-3 border border-[#181513]/15 mt-1 font-sans text-sm bg-white" minLength={8} required /></label>}
-              <button type="submit" className="w-full py-3.5 bg-[#181513] hover:bg-[#B84A28] text-white text-xs font-sans uppercase tracking-widest font-bold cursor-pointer">{authMode === 'signin' ? 'Sign In to Dashboard' : 'Submit Access Request'}</button>
+              <button type="submit" className="w-full py-3.5 bg-[#181513] hover:bg-[#B84A28] text-white text-xs font-sans uppercase tracking-widest font-bold cursor-pointer dark-section">{authMode === 'signin' ? 'Sign In to Dashboard' : 'Submit Access Request'}</button>
             </form>
           )}
           <div className="text-center pt-1 space-y-2">
@@ -674,7 +674,7 @@ export const AdminDashboard: React.FC<{ onNavigate: (route: ViewRoute) => void }
   return (
     <div className="min-h-screen bg-[#F4F0E9] text-[#181513] flex flex-col">
       {/* Top Admin Header */}
-      <header className="border-b border-[#181513]/10 bg-[#181513] text-white px-5 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-40 shadow-lg">
+      <header className="border-b border-[#181513]/10 bg-[#181513] text-white px-5 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-40 shadow-lg dark-section">
         <div className="flex items-center gap-4">
           <button
             type="button"
@@ -721,7 +721,7 @@ export const AdminDashboard: React.FC<{ onNavigate: (route: ViewRoute) => void }
       {/* Main Body */}
       <div className="flex-1 flex flex-col md:flex-row">
         {/* Sidebar Nav */}
-        <aside className="w-full md:w-64 bg-[#211D1A] text-white border-r border-[#181513] p-4 lg:p-5 space-y-1 shrink-0 md:min-h-[calc(100vh-73px)]">
+        <aside className="w-full md:w-64 bg-[#211D1A] text-white border-r border-[#181513] p-4 lg:p-5 space-y-1 shrink-0 md:min-h-[calc(100vh-73px)] dark-section">
           <p className="text-[11px] font-sans uppercase tracking-widest text-white/40 px-3 py-2 font-bold">
             Management
           </p>
@@ -814,7 +814,7 @@ export const AdminDashboard: React.FC<{ onNavigate: (route: ViewRoute) => void }
               </div>
 
               <div className="grid sm:grid-cols-3 gap-4">
-                <button type="button" onClick={() => setProductEditor({ ...blankProduct })} className="bg-[#181513] text-white p-5 text-left hover:bg-[#B84A28] transition-colors cursor-pointer">
+                <button type="button" onClick={() => setProductEditor({ ...blankProduct })} className="bg-[#181513] text-white p-5 text-left hover:bg-[#B84A28] transition-colors cursor-pointer dark-section">
                   <Plus size={20} />
                   <p className="text-lg font-bold mt-5">Add a product</p>
                   <p className="text-sm text-white/60 mt-1">Create a new live catalog item.</p>
@@ -854,7 +854,7 @@ export const AdminDashboard: React.FC<{ onNavigate: (route: ViewRoute) => void }
                     <button
                       type="button"
                       onClick={() => setTab('database')}
-                      className="px-3 py-1.5 bg-[#181513] text-white hover:bg-[#B84A28] text-xs font-sans uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1.5 bg-[#181513] text-white hover:bg-[#B84A28] text-xs font-sans uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer dark-section"
                     >
                       <span>View SQL & Schema</span>
                     </button>
@@ -1002,7 +1002,7 @@ export const AdminDashboard: React.FC<{ onNavigate: (route: ViewRoute) => void }
                           </div>
                         )}
                         <div className="absolute top-3 left-3 flex flex-wrap gap-2">
-                          {!p.is_active && <span className="px-2.5 py-1 bg-[#181513] text-white text-[11px] font-semibold">Hidden</span>}
+                          {!p.is_active && <span className="px-2.5 py-1 bg-[#181513] text-white text-[11px] font-semibold dark-section">Hidden</span>}
                           {p.is_featured && <span className="px-2.5 py-1 bg-white text-[#181513] text-[11px] font-semibold shadow-sm">Featured</span>}
                           {p.is_new && <span className="px-2.5 py-1 bg-[#B84A28] text-white text-[11px] font-semibold">New</span>}
                         </div>
@@ -1249,7 +1249,7 @@ export const AdminDashboard: React.FC<{ onNavigate: (route: ViewRoute) => void }
                 </div>
               </div>
 
-              <div className="bg-[#181513] text-white p-5 sm:p-6">
+              <div className="bg-[#181513] text-white p-5 sm:p-6 dark-section">
                 <div className="flex gap-3">
                   <ShieldCheck className="text-[#D7A98F] shrink-0" size={20} />
                   <div>
@@ -1297,7 +1297,7 @@ export const AdminDashboard: React.FC<{ onNavigate: (route: ViewRoute) => void }
                   <label className="block"><span className="text-sm font-semibold">Flat shipping fee (₦)</span><input type="number" value={settings.shipping_flat_rate ?? 15000} onChange={(e) => setSettings({ ...settings, shipping_flat_rate: Number(e.target.value) })} className="w-full p-3.5 border border-[#181513]/15 mt-1.5 text-sm bg-[#FCFAF7] outline-none focus:border-[#B84A28]" /></label>
                 </section>
 
-                <section className="bg-[#181513] text-white p-6 sm:p-7 shadow-sm">
+                <section className="bg-[#181513] text-white p-6 sm:p-7 shadow-sm dark-section">
                   <h3 className="font-sans text-2xl">Database connection</h3>
                   <p className="text-sm text-white/60 mt-1 mb-5">Connected project used by this admin studio.</p>
                   <p className="text-sm font-sans text-white/85 break-all">{supabaseUrl}</p>
@@ -1328,7 +1328,7 @@ export const AdminDashboard: React.FC<{ onNavigate: (route: ViewRoute) => void }
                   {health && <div className="grid sm:grid-cols-2 gap-3 mt-6">{Object.entries(health.tables).map(([table, ready]) => <div key={table} className={`p-3 border flex items-center justify-between text-sm ${ready ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900'}`}><span className="font-medium">{table}</span>{ready ? <CheckCircle2 size={16}/> : <AlertCircle size={16}/>}</div>)}</div>}
                 </div>
 
-                <div className="bg-[#181513] text-white p-6 sm:p-7 shadow-sm">
+                <div className="bg-[#181513] text-white p-6 sm:p-7 shadow-sm dark-section">
                   <Database size={24} className="text-[#D7A98F]" />
                   <h3 className="font-sans text-2xl mt-5">Migration tools</h3>
                   <p className="text-sm text-white/60 mt-2">Copy the current marketplace schema and open the SQL editor.</p>
@@ -1422,7 +1422,7 @@ const ReferenceManager: React.FC<{
       </div>
       <button
         onClick={onAdd}
-        className="px-4 py-2.5 bg-[#181513] text-white hover:bg-[#B84A28] text-xs font-sans uppercase tracking-widest flex gap-2 items-center cursor-pointer font-bold"
+        className="px-4 py-2.5 bg-[#181513] text-white hover:bg-[#B84A28] text-xs font-sans uppercase tracking-widest flex gap-2 items-center cursor-pointer font-bold dark-section"
       >
         <Plus size={15} /> Add
       </button>
@@ -1490,7 +1490,7 @@ const ProductEditor: React.FC<any> = ({
   return (
     <div className="fixed inset-0 z-50 bg-[#181513]/75 backdrop-blur-sm p-2 sm:p-5 lg:p-8 overflow-y-auto">
       <form onSubmit={onSave} className="max-w-5xl mx-auto bg-[#FAF7F2] shadow-2xl border border-white/10 rounded-sm overflow-hidden">
-        <div className="bg-[#181513] text-white px-5 sm:px-8 lg:px-10 py-6 sm:py-7">
+        <div className="bg-[#181513] text-white px-5 sm:px-8 lg:px-10 py-6 sm:py-7 dark-section">
           <div className="flex items-start justify-between gap-5">
             <div>
               <p className="text-xs uppercase tracking-[0.24em] text-[#D7A98F] font-semibold">Catalog Studio</p>
@@ -1604,7 +1604,7 @@ const ProductEditor: React.FC<any> = ({
                       <p className="text-sm font-bold">Main image</p>
                       <p className="text-xs text-[#8C7355] mt-0.5">This is the image used across the storefront.</p>
                     </div>
-                    <label className="px-3.5 py-2.5 bg-[#181513] text-white hover:bg-[#B84A28] cursor-pointer inline-flex items-center gap-2 text-sm font-semibold">
+                    <label className="px-3.5 py-2.5 bg-[#181513] text-white hover:bg-[#B84A28] cursor-pointer inline-flex items-center gap-2 text-sm font-semibold dark-section">
                       <Upload size={15} /> Upload
                       <input
                         type="file"
@@ -1705,7 +1705,7 @@ const ProductEditor: React.FC<any> = ({
             <button type="button" onClick={onClose} className="px-5 py-3 border border-[#181513]/20 text-sm font-semibold cursor-pointer hover:bg-[#F4F0E9]">
               Cancel
             </button>
-            <button type="submit" className="px-6 py-3 bg-[#181513] hover:bg-[#B84A28] text-white text-sm font-bold inline-flex items-center gap-2 cursor-pointer">
+            <button type="submit" className="px-6 py-3 bg-[#181513] hover:bg-[#B84A28] text-white text-sm font-bold inline-flex items-center gap-2 cursor-pointer dark-section">
               <Save size={16} /> Save Product
             </button>
           </div>
@@ -1797,7 +1797,7 @@ const ReferenceEditor: React.FC<any> = ({ editor, setEditor, onSave, onClose }) 
           </button>
           <button
             onClick={onSave}
-            className="px-5 py-2.5 bg-[#181513] hover:bg-[#B84A28] text-white text-xs font-sans uppercase flex gap-2 items-center cursor-pointer font-bold"
+            className="px-5 py-2.5 bg-[#181513] hover:bg-[#B84A28] text-white text-xs font-sans uppercase flex gap-2 items-center cursor-pointer font-bold dark-section"
           >
             <Save size={15} /> Save
           </button>
