@@ -70,6 +70,9 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ route }) => {
       title = 'The Raffia Festival | The Flagship Cultural Event';
       description =
         'Experience the culture, creativity, products and opportunities created throughout the Legacy Year.';
+    } else if (route.type === 'journal') {
+      title = 'Raffia News & Journal | Stories, Culture & Enterprise';
+      description = 'News, stories and perspectives from across the raffia world—documenting the people, culture, creativity and enterprise shaping what comes next.';
     } else if (route.type === 'checkout') {
       title = 'Checkout & Reservation | Raffia Legacy';
       description = 'Complete your order reservation.';
