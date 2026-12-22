@@ -258,7 +258,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
       </section>
 
       {/* RAFFIA ENTERPRISE INCUBATOR FEATURE */}
-      <section id="the-project" className="relative overflow-hidden bg-[#241A14] text-[#F3EBDD] border-b border-white/10">
+      <section id="the-project" className="relative overflow-hidden bg-[#241A14] text-[#F3EBDD] dark-section border-b border-white/10">
         <div className="max-w-[1560px] mx-auto px-6 lg:px-12 py-20 sm:py-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6 relative z-10">
