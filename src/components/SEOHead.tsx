@@ -8,9 +8,9 @@ interface SEOHeadProps {
 
 export const SEOHead: React.FC<SEOHeadProps> = ({ route }) => {
   useEffect(() => {
-    let title = 'Raffia Legacy | A Living Journey of Heritage, Creativity & Opportunity';
+    let title = 'Raffia Legacy Project | Heritage, Creativity & Enterprise';
     let description =
-      'A living journey of heritage, creativity and opportunity presented by Dance Ville. Discover contemporary African raffia fashion, art, makers, and curated marketplace.';
+      'The Raffia Legacy Project connects raffia heritage with creativity, enterprise and opportunity through its programmes, festival, makers and marketplace.';
     let schemaData: object = {
       '@context': 'https://schema.org',
       '@type': 'Organization',
@@ -62,7 +62,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ route }) => {
     } else if (route.type === 'project' || route.type === 'legacy_year') {
       title = 'The Project & The Legacy Year | Dance Ville';
       description =
-        'The year-round ecosystem connecting school programmes, young innovators, design challenges, business incubators, and the Raffia Festival.';
+        'A platform connecting raffia heritage with contemporary creativity, enterprise, community and the three connected programmes: the Raffia Incubation and Training Program, WOVEN: THE MUSICAL and the Raffia Festival.';
     } else if (route.type === 'incubator') {
       title = 'Raffia Incubation and Training Program | Raffia Legacy';
       description = 'Explore the Raffia Incubation and Training Program for entrepreneurs, business owners, artisans, designers and innovators developing raffia-based products and services.';
@@ -70,6 +70,12 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ route }) => {
       title = 'The Raffia Festival | The Flagship Cultural Event';
       description =
         'Experience the culture, creativity, products and opportunities created throughout the Legacy Year.';
+    } else if (route.type === 'explore') {
+      title = 'Explore Raffia Legacy | News, Makers & Knowledge';
+      description = 'Discover raffia news, people and makers, and knowledge about raffia heritage, culture and enterprise.';
+    } else if (route.type === 'get_involved') {
+      title = 'Get Involved | Raffia Legacy Project';
+      description = 'Partner with the Raffia Legacy Project, support its programmes, become a maker or volunteer.';
     } else if (route.type === 'journal') {
       title = 'Raffia News & Journal | Stories, Culture & Enterprise';
       description = 'News, stories and perspectives from across the raffia world—documenting the people, culture, creativity and enterprise shaping what comes next.';
