@@ -25,6 +25,8 @@ export type JournalPost = {
   seo_description?: string | null;
   source_name?: string | null;
   source_url?: string | null;
+  story_date?: string | null;
+  story_end_date?: string | null;
 };
 
 export const formatJournalDate = (value?: string | null) => {
@@ -44,4 +46,16 @@ export const journalSlug = (value: string) =>
 export const journalExcerpt = (value: string, max = 180) => {
   const clean = value.replace(/[#>*_`~\[\]()]/g, '').replace(/\s+/g, ' ').trim();
   return clean.length > max ? clean.slice(0, max).trimEnd() + '…' : clean;
+};
+
+export const formatJournalStoryDate = (value?: string | null, endValue?: string | null, fallback?: string | null) => {
+  const format = (raw: string) => {
+    const date = new Date(/^\\d{4}-\\d{2}-\\d{2}$/.test(raw) ? raw + 'T12:00:00Z' : raw);
+    return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat('en-NG', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date);
+  };
+  const start = value ? format(value) : '';
+  const end = endValue ? format(endValue) : '';
+  if (start && end) return start + ' – ' + end;
+  if (start) return start;
+  return formatJournalDate(fallback);
 };
