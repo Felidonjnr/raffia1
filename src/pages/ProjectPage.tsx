@@ -80,7 +80,7 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ initialSection = 'abou
       </nav>
 
       {/* ABOUT THE PROJECT (PDF Page 2) */}
-      <section id= dark-section"about" className="project-block project-about py-20 px-6 sm:px-12 border-b border-[#241A14]/15 max-w-[1560px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section id="about" className="project-block project-about py-20 px-6 sm:px-12 border-b border-[#241A14]/15 max-w-[1560px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
         <div className="lg:col-span-6 project-copy space-y-6">
           <p className="eyebrow text-xs font-sans text-[#B65332] tracking-widest uppercase font-bold">WHY RAFFIA?</p>
