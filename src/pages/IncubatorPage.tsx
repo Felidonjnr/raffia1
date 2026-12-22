@@ -115,7 +115,7 @@ export const IncubatorPage: React.FC<IncubatorPageProps> = ({ onNavigate }) => {
   return (
     <main className="min-h-screen bg-[#F3EBDD] text-[#11100E]">
       {/* Programme hero */}
-      <section className="relative isolate min-h-[640px] lg:min-h-[720px] flex items-end overflow-hidden bg-[#241A14] text-[#F3EBDD]">
+      <section className="relative isolate min-h-[640px] lg:min-h-[720px] flex items-end overflow-hidden bg-[#241A14] text-[#F3EBDD] dark-section">
         <img
           src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg"
           alt="Handcrafted raffia woven object"
@@ -290,7 +290,7 @@ export const IncubatorPage: React.FC<IncubatorPageProps> = ({ onNavigate }) => {
             ))}
           </div>
 
-          <div className="mt-8 p-5 sm:p-6 bg-[#241A14] text-[#F3EBDD] grid grid-cols-1 md:grid-cols-[auto_1fr] gap-4 items-start">
+          <div className="mt-8 p-5 sm:p-6 bg-[#241A14] text-[#F3EBDD] dark-section grid grid-cols-1 md:grid-cols-[auto_1fr] gap-4 items-start">
             <Clock3 size={23} className="text-[#C8A978]" />
             <div>
               <h3 className="font-bold text-base">Applications are handled in the order they are received.</h3>
@@ -382,7 +382,7 @@ export const IncubatorPage: React.FC<IncubatorPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* Closing CTA */}
-      <section className="py-20 sm:py-28 px-6 sm:px-12 bg-[#241A14] text-[#F3EBDD] text-center">
+      <section className="py-20 sm:py-28 px-6 sm:px-12 bg-[#241A14] text-[#F3EBDD] dark-section text-center">
         <div className="max-w-4xl mx-auto">
           <p className="text-xs font-bold tracking-[0.22em] uppercase text-[#C8A978] mb-4">YOUR IDEA COULD BE THE NEXT POSSIBILITY</p>
           <h2 className="text-4xl sm:text-6xl font-black leading-tight">WHAT WILL YOU BUILD WITH RAFFIA?</h2>
