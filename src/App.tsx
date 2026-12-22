@@ -228,6 +228,9 @@ export default function App() {
               {currentRoute.type === 'explore' && (
                 <ExplorePage section={currentRoute.section} onNavigate={navigateTo} />
               )}
+              {currentRoute.type === 'journal' && (
+                <JournalPage slug={currentRoute.slug} onNavigate={navigateTo} />
+              )}
               {currentRoute.type !== 'home' &&
                 currentRoute.type !== 'marketplace' &&
                 currentRoute.type !== 'product' &&
