@@ -14,13 +14,14 @@ import {
   LayoutDashboard, Activity, Package, ShoppingBag, Tags, Settings,
   LogOut, Plus, Pencil, Trash2, Save, X, Upload, RefreshCw, ExternalLink,
   CheckCircle2, AlertCircle, Database, Copy, Check, ShieldCheck, ArrowLeft,
-  Search, MessageCircle, CalendarDays, Users, Handshake, FileText, Mail, Ticket
+  Search, MessageCircle, CalendarDays, Users, Handshake, FileText, Mail, Ticket, Newspaper
 } from 'lucide-react';
 import { formatNaira } from '../utils/format';
 import { AnalyticsPanel } from './AnalyticsPanel';
 import { AdminOperationsPanel } from './AdminOperationsPanel';
+import { JournalAdminPanel } from './JournalAdminPanel';
 
-type Tab = 'overview' | 'analytics' | 'events' | 'registrations' | 'volunteers' | 'partnerships' | 'school_interests' | 'content' | 'newsletter' | 'products' | 'orders' | 'categories' | 'users' | 'settings' | 'database';
+type Tab = 'overview' | 'analytics' | 'events' | 'registrations' | 'volunteers' | 'partnerships' | 'school_interests' | 'content' | 'newsletter' | 'journal' | 'products' | 'orders' | 'categories' | 'users' | 'settings' | 'database';
 type Row = Record<string, any>;
 
 const blankProduct: Row = {
@@ -733,6 +734,7 @@ export const AdminDashboard: React.FC<{ onNavigate: (route: ViewRoute) => void }
             { id: 'partnerships', label: 'Partnerships', icon: Handshake },
             { id: 'school_interests', label: 'School Interest', icon: FileText },
             { id: 'content', label: 'Content Library', icon: FileText },
+            { id: 'journal', label: 'News & Journal', icon: Newspaper },
             { id: 'newsletter', label: 'Newsletter', icon: Mail },
             { id: 'products', label: 'Products', icon: Package, badge: products.length },
             { id: 'orders', label: 'Orders', icon: ShoppingBag, badge: orders.length },
@@ -911,6 +913,7 @@ export const AdminDashboard: React.FC<{ onNavigate: (route: ViewRoute) => void }
           {tab === 'school_interests' && <AdminOperationsPanel client={client} section="school_interests" />}
           {tab === 'content' && <AdminOperationsPanel client={client} section="content" />}
           {tab === 'newsletter' && <AdminOperationsPanel client={client} section="newsletter" />}
+          {tab === 'journal' && <JournalAdminPanel client={client} userId={sessionUser?.id} />}
 
           {tab === 'products' && (
             <div className="space-y-7 max-w-7xl">
