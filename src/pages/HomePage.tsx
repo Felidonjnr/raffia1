@@ -8,6 +8,7 @@ import { ProductCard } from '../components/ProductCard';
 import { ProductQuickView } from '../components/ProductQuickView';
 import { MotionReveal } from '../components/MotionReveal';
 import { ImageLightbox, LightboxImage } from '../components/ImageLightbox';
+import { JournalHighlights } from '../components/JournalHighlights';
 
 const festivalDate = new Date('2026-11-29T00:00:00+01:00');
 
@@ -383,6 +384,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
           </div>
         </div>
       </section>
+
+      <JournalHighlights onNavigate={onNavigate} />
 
       {/* COMMUNITY & VALUE CREATION (PDF Page 3 & 6) */}
       <section className="py-24 sm:py-32 px-6 lg:px-12 bg-[#F3EBDD] border-b border-[#241A14]/15">
