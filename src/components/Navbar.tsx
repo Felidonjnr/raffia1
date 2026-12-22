@@ -240,7 +240,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
             </button>
 
             <p className="text-xs font-mono text-[#C8A978] text-center sm:text-right font-semibold">
-              12 MONTHS · ONE LEGACY · ONE FESTIVAL
+              CULTURE · CREATIVITY · ENTERPRISE
             </p>
           </div>
         </div>
