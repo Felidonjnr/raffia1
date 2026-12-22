@@ -69,6 +69,41 @@ export const JournalPage: React.FC<Props> = ({ slug, onNavigate }) => {
     return () => { active = false; };
   }, [slug]);
 
+  useEffect(() => {
+    if (!article) return;
+    const title = article.seo_title || `${article.title} | Raffia News & Journal`;
+    const description = article.seo_description || article.excerpt;
+    document.title = title;
+    const setMeta = (selector: string, attribute: string, value: string) => {
+      let element = document.querySelector(selector) as HTMLMetaElement | null;
+      if (!element) {
+        element = document.createElement('meta');
+        if (selector.startsWith('meta[property=')) element.setAttribute('property', selector.match(/"([^"]+)"/)?.[1] || '');
+        else element.name = selector.match(/"([^"]+)"/)?.[1] || '';
+        document.head.appendChild(element);
+      }
+      element.setAttribute(attribute, value);
+    };
+    setMeta('meta[name="description"]', 'content', description);
+    setMeta('meta[property="og:title"]', 'content', title);
+    setMeta('meta[property="og:description"]', 'content', description);
+    const structured = {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: article.title,
+      description,
+      image: article.featured_image ? [article.featured_image] : undefined,
+      datePublished: article.published_at,
+      dateModified: article.updated_at,
+      author: { '@type': 'Organization', name: article.author_name || 'Raffia Legacy Editorial' },
+      publisher: { '@type': 'Organization', name: 'Raffia Legacy' },
+      mainEntityOfPage: window.location.href,
+    };
+    let script = document.getElementById('json-ld-structured-data');
+    if (!script) { script = document.createElement('script'); script.id = 'json-ld-structured-data'; script.setAttribute('type', 'application/ld+json'); document.head.appendChild(script); }
+    script.textContent = JSON.stringify(structured);
+  }, [article]);
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return posts.filter(post => (category === 'All stories' || post.category === category) &&
@@ -86,6 +121,7 @@ export const JournalPage: React.FC<Props> = ({ slug, onNavigate }) => {
 
   if (slug) return (
     <main className="min-h-screen bg-[#F3EBDD] pb-24 text-[#17120F]">
+      <style>{`.journal-prose{color:#34291f;font-size:1.08rem;line-height:1.9}.journal-prose p{margin:0 0 1.55rem}.journal-prose h2{font-size:clamp(1.7rem,4vw,2.35rem);font-weight:800;line-height:1.2;margin:2.5rem 0 1rem;color:#211710}.journal-prose h3{font-size:1.45rem;font-weight:750;line-height:1.3;margin:2rem 0 .8rem;color:#211710}.journal-prose ul,.journal-prose ol{padding-left:1.5rem;margin:0 0 1.6rem}.journal-prose li{padding-left:.35rem;margin:.45rem 0}.journal-prose ul{list-style:disc}.journal-prose ol{list-style:decimal}`}</style>
       {loading ? <div className="mx-auto max-w-4xl px-6 py-32 text-center text-[#73695E]">Loading story…</div> : article ? (
         <>
           <header className="relative overflow-hidden bg-[#211710] text-white">
