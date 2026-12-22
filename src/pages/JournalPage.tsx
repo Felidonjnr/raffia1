@@ -87,6 +87,10 @@ export const JournalPage: React.FC<Props> = ({ slug, onNavigate }) => {
     setMeta('meta[name="description"]', 'content', description);
     setMeta('meta[property="og:title"]', 'content', title);
     setMeta('meta[property="og:description"]', 'content', description);
+    const canonicalUrl = window.location.origin + '/journal/' + encodeURIComponent(article.slug);
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
+    canonical.href = canonicalUrl;
     const structured = {
       '@context': 'https://schema.org',
       '@type': 'Article',
@@ -97,7 +101,7 @@ export const JournalPage: React.FC<Props> = ({ slug, onNavigate }) => {
       dateModified: article.updated_at,
       author: { '@type': 'Organization', name: article.author_name || 'Raffia Legacy Editorial' },
       publisher: { '@type': 'Organization', name: 'Raffia Legacy' },
-      mainEntityOfPage: window.location.href,
+      mainEntityOfPage: canonicalUrl,
     };
     let script = document.getElementById('json-ld-structured-data');
     if (!script) { script = document.createElement('script'); script.id = 'json-ld-structured-data'; script.setAttribute('type', 'application/ld+json'); document.head.appendChild(script); }
