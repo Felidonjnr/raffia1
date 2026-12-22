@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/journal", "destination": "/index.html" },
+    { "source": "/journal/:slug", "destination": "/index.html" }
+  ]
+}
