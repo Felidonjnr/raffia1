@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, CalendarDays } from 'lucide-react';
 import { supabase } from '../lib/supabase';
-import { JournalPost, formatJournalDate } from '../lib/journal';
+import { JournalPost, formatJournalStoryDate } from '../lib/journal';
 import { ViewRoute } from '../types';
 
 export const JournalHighlights: React.FC<{ onNavigate: (route: ViewRoute) => void }> = ({ onNavigate }) => {
@@ -13,9 +13,9 @@ export const JournalHighlights: React.FC<{ onNavigate: (route: ViewRoute) => voi
     const load = async () => {
       if (!supabase) { setLoading(false); return; }
       const { data, error } = await supabase.from('journal_posts')
-        .select('id,title,slug,excerpt,category,featured_image,author_name,published_at,created_at,status,tags,body,updated_at')
+        .select('id,title,slug,excerpt,category,featured_image,author_name,published_at,created_at,status,tags,body,updated_at,story_date,story_end_date')
         .eq('status', 'published').lte('published_at', new Date().toISOString())
-        .order('published_at', { ascending: false }).limit(3);
+        .order('story_date', { ascending: false, nullsFirst: false }).order('published_at', { ascending: false }).limit(3);
       if (active) {
         if (!error) setPosts((data || []) as JournalPost[]);
         setLoading(false);
@@ -51,7 +51,7 @@ export const JournalHighlights: React.FC<{ onNavigate: (route: ViewRoute) => voi
                   <span className="absolute left-4 top-4 bg-[#F3EBDD] px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#B65332]">{post.category}</span>
                 </div>
                 <div className="pt-5">
-                  <div className="mb-3 flex items-center gap-2 text-[11px] uppercase tracking-wider text-[#82776B]"><CalendarDays size={13}/>{formatJournalDate(post.published_at)}</div>
+                  <div className="mb-3 flex items-center gap-2 text-[11px] uppercase tracking-wider text-[#82776B]"><CalendarDays size={13}/>{formatJournalStoryDate(post.story_date, post.story_end_date, post.published_at)}</div>
                   <h3 className="text-xl font-bold leading-snug text-[#17120F] transition group-hover:text-[#B65332] sm:text-2xl">{post.title}</h3>
                   <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[#73695E]">{post.excerpt}</p>
                   <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#B65332]">Read story <ArrowUpRight size={15}/></span>
