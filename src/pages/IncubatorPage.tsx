@@ -236,7 +236,7 @@ export const IncubatorPage: React.FC<IncubatorPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* Participant journey */}
-      <section className="py-20 sm:py-24 px-6 sm:px-12 bg-[#241A14] text-[#F3EBDD]">
+      <section className="py-20 sm:py-24 px-6 sm:px-12 bg-[#241A14] text-[#F3EBDD] dark-section">
         <div className="max-w-[1320px] mx-auto">
           <div className="max-w-3xl mb-12">
             <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#C8A978] mb-3">THE PARTICIPANT JOURNEY</p>
@@ -282,7 +282,7 @@ export const IncubatorPage: React.FC<IncubatorPageProps> = ({ onNavigate }) => {
                 <p className="text-sm text-[#73695E] leading-relaxed mt-4 flex-1">{option.detail}</p>
                 <button
                   onClick={() => choosePath(option.id)}
-                  className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 px-5 py-3 bg-[#241A14] text-white text-xs font-bold tracking-wider hover:bg-[#B65332] transition-colors"
+                  className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 px-5 py-3 bg-[#241A14] text-white text-xs font-bold tracking-wider hover:bg-[#B65332] transition-colors dark-section"
                 >
                   {option.action} <ArrowUpRight size={16} />
                 </button>
@@ -305,7 +305,7 @@ export const IncubatorPage: React.FC<IncubatorPageProps> = ({ onNavigate }) => {
       {/* Application / Google Form bridge */}
       <section id="application-form" className="scroll-mt-24 py-20 sm:py-28 px-6 sm:px-12">
         <div className="max-w-[1100px] mx-auto bg-white border border-[#241A14]/10 shadow-sm">
-          <div className="p-7 sm:p-12 bg-[#241A14] text-[#F3EBDD]">
+          <div className="p-7 sm:p-12 bg-[#241A14] text-[#F3EBDD] dark-section">
             <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#C8A978] mb-3">TAKE THE NEXT STEP</p>
             <h2 className="text-3xl sm:text-5xl font-black leading-tight">START YOUR APPLICATION.</h2>
             <p className="max-w-2xl mt-5 text-sm sm:text-base text-white/75 leading-relaxed">
