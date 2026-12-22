@@ -71,7 +71,7 @@ export const MarketplacePage: React.FC<MarketplacePageProps> = ({
   return (
     <div className="bg-[#F7F2EA] text-[#181513]">
       {/* Intro / editorial hero */}
-      <section className="relative overflow-hidden border-b border-[#181513]/15 bg-[#181513] text-[#FAF7F2]">
+      <section className="relative overflow-hidden border-b border-[#181513]/15 bg-[#181513] text-[#FAF7F2] dark-section">
         <div className="absolute -right-20 -top-28 h-72 w-72 rounded-full border border-[#C96A3A]/30" />
         <div className="absolute right-10 top-20 h-40 w-40 rounded-full border border-[#FAF7F2]/10" />
 
@@ -150,7 +150,7 @@ export const MarketplacePage: React.FC<MarketplacePageProps> = ({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className= dark-section"flex flex-wrap items-center gap-2">
               <label className="flex min-h-11 min-w-[210px] flex-1 items-center gap-2 border border-[#181513]/20 bg-white/60 px-3 sm:flex-none">
                 <Search size={17} className="shrink-0 text-[#8C7355]" />
                 <input
@@ -246,7 +246,7 @@ export const MarketplacePage: React.FC<MarketplacePageProps> = ({
             <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-[#57524E]">
               Try another category or clear your search to return to the full collection.
             </p>
-            <button onClick={resetFilters} className="mt-7 min-h-12 bg-[#181513] px-6 text-sm font-bold uppercase tracking-wide text-[#FAF7F2]">
+            <button onClick={resetFilters} className="mt-7 min-h-12 bg-[#181513] px-6 text-sm font-bold uppercase tracking-wide text-[#FAF7F2] dark-section">
               RESET FILTERS
             </button>
           </div>
@@ -254,7 +254,7 @@ export const MarketplacePage: React.FC<MarketplacePageProps> = ({
       </section>
 
       {/* Marketplace story */}
-      <section className="bg-[#181513] text-[#FAF7F2]">
+      <section className="bg-[#181513] text-[#FAF7F2] dark-section">
         <div className="mx-auto grid max-w-[1500px] gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:px-12 lg:py-24">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#D58A5B]">03 / THE LEGACY ECONOMY</p>
