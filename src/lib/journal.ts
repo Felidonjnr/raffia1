@@ -50,7 +50,7 @@ export const journalExcerpt = (value: string, max = 180) => {
 
 export const formatJournalStoryDate = (value?: string | null, endValue?: string | null, fallback?: string | null) => {
   const format = (raw: string) => {
-    const date = new Date(/^\\d{4}-\\d{2}-\\d{2}$/.test(raw) ? raw + 'T12:00:00Z' : raw);
+    const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw + 'T12:00:00Z' : raw);
     return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat('en-NG', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date);
   };
   const start = value ? format(value) : '';
