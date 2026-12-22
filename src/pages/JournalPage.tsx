@@ -22,7 +22,7 @@ const ArticleBody: React.FC<{ body: string }> = ({ body }) => {
 const StoryCard: React.FC<{ post: JournalPost; onClick: () => void; featured?: boolean }> = ({ post, onClick, featured }) => (
   <button onClick={onClick} className="group text-left">
     <div className={`relative overflow-hidden bg-[#DED2C0] ${featured ? 'aspect-[16/10]' : 'aspect-[5/4]'}`}>
-      {post.featured_image ? <img src={post.featured_image} alt={post.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105"/> : <div className="grid h-full place-items-center bg-[#241A14] text-6xl font-serif text-[#C8A978]">R.</div>}
+      {post.featured_image ? <img src={post.featured_image} alt={post.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105"/> : <div className="grid h-full place-items-center bg-[#241A14] text-6xl font-serif text-[#C8A978] dark-section">R.</div>}
       <span className="absolute left-4 top-4 bg-[#F3EBDD] px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#B65332]">{post.category}</span>
     </div>
     <div className="pt-5">
@@ -151,7 +151,7 @@ export const JournalPage: React.FC<Props> = ({ slug, onNavigate }) => {
   const remainingPosts = filtered.slice(1, visible);
   return (
     <main className="min-h-screen bg-[#F3EBDD] pb-24 text-[#17120F]">
-      <section className="relative overflow-hidden bg-[#211710] text-white">
+      <section className="relative overflow-hidden bg-[#211710] text-white dark-section">
         <div className="absolute inset-0 opacity-20"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1600px-Raffia_Basket_Making.jpg" alt="" className="h-full w-full object-cover"/></div>
         <div className="absolute inset-0 bg-gradient-to-r from-[#211710] via-[#211710]/90 to-[#211710]/55"/>
         <div className="relative mx-auto max-w-[1560px] px-6 py-24 sm:py-32 lg:px-12">
@@ -166,7 +166,7 @@ export const JournalPage: React.FC<Props> = ({ slug, onNavigate }) => {
           <label className="flex min-h-12 w-full items-center gap-3 border border-[#241A14]/20 bg-white/50 px-4 lg:max-w-sm"><Search size={17} className="text-[#8B7E70]"/><input value={query} onChange={e => {setQuery(e.target.value);setVisible(9);}} placeholder="Search stories…" className="w-full bg-transparent text-sm outline-none placeholder:text-[#8B7E70]"/></label>
         </div>
         <div className="mb-9 flex gap-2 overflow-x-auto pb-2">{['All stories', ...JOURNAL_CATEGORIES].map(item => <button key={item} onClick={() => {setCategory(item);setVisible(9);}} className={`shrink-0 border px-4 py-2 text-[10px] font-bold uppercase tracking-wider transition ${category === item ? 'border-[#241A14] bg-[#241A14] text-white' : 'border-[#241A14]/20 text-[#65594D] hover:border-[#B65332] hover:text-[#B65332]'}`}>{item}</button>)}</div>
-        {loading ? <div className="py-20 text-center text-sm text-[#73695E]">Loading the latest stories…</div> : error ? <div className="py-20 text-center text-sm text-[#B65332]">{error}</div> : filtered.length === 0 ? <div className="border border-[#241A14]/15 bg-white/30 px-6 py-20 text-center"><p className="text-xl font-bold">No stories found.</p><p className="mt-2 text-sm text-[#73695E]">Try another search or category.</p></div> : (
+        {loading ? <div className= dark-section"py-20 text-center text-sm text-[#73695E]">Loading the latest stories…</div> : error ? <div className="py-20 text-center text-sm text-[#B65332]">{error}</div> : filtered.length === 0 ? <div className="border border-[#241A14]/15 bg-white/30 px-6 py-20 text-center"><p className="text-xl font-bold">No stories found.</p><p className="mt-2 text-sm text-[#73695E]">Try another search or category.</p></div> : (
           <>
             {featured && <div className="mb-14 grid gap-8 border-b border-[#241A14]/15 pb-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-center"><StoryCard post={featured} featured onClick={() => openStory(featured)}/><div className="lg:pl-5"><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B65332]">FEATURED STORY</p><h2 className="mt-4 text-3xl font-extrabold leading-tight sm:text-5xl">{featured.title}</h2><p className="mt-5 text-base leading-relaxed text-[#73695E]">{featured.excerpt}</p><button onClick={() => openStory(featured)} className="mt-8 inline-flex items-center gap-3 bg-[#B65332] px-6 py-4 text-xs font-bold uppercase tracking-widest text-white">Read the story <ArrowUpRight size={16}/></button></div></div>}
             {remainingPosts.length > 0 && <div className="grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{remainingPosts.map(post => <StoryCard key={post.id} post={post} onClick={() => openStory(post)}/>)}</div>}
