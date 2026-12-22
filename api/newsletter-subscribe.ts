@@ -73,10 +73,22 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             subscribedAt: new Date().toISOString(),
           }),
         });
-        const sheetsResult = await sheetsResponse.json().catch(() => ({}));
+        const sheetsResponseText = await sheetsResponse.text();
+        let sheetsResult: Record<string, unknown> = {};
+        try {
+          sheetsResult = JSON.parse(sheetsResponseText) as Record<string, unknown>;
+        } catch {
+          // Google Apps Script may return an HTML access/error page instead of JSON.
+        }
         sheetsSynced = sheetsResponse.ok && sheetsResult?.ok === true;
         if (!sheetsSynced) {
-          console.error("Newsletter Google Sheets sync failed:", sheetsResponse.status, sheetsResult);
+          // Log response diagnostics without logging the webhook secret or subscriber email.
+          console.error("Newsletter Google Sheets sync failed:", {
+            status: sheetsResponse.status,
+            contentType: sheetsResponse.headers.get("content-type"),
+            finalUrl: new URL(sheetsResponse.url).host,
+            response: sheetsResponseText.slice(0, 700),
+          });
         }
       } catch (sheetsError) {
         console.error("Newsletter Google Sheets sync failed:", sheetsError);
