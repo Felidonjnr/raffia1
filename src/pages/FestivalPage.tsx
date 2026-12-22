@@ -211,7 +211,7 @@ export const FestivalPage: React.FC<FestivalPageProps> = ({ onNavigate }) => {
                       category: 'RAFFIA FESTIVAL',
                     })
                   }
-                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#241A14] cursor-pointer"
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#241A14] cursor-pointer dark-section"
                 >
                   <img
                     src={img}
@@ -220,7 +220,7 @@ export const FestivalPage: React.FC<FestivalPageProps> = ({ onNavigate }) => {
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-[0.9]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#181513]/80 via-transparent to-transparent" />
-                  <div className="absolute top-2.5 left-2.5 px-2 py-0.5 bg-[#181513] text-[#C8B28B] font-mono text-xs font-bold">
+                  <div className="absolute top-2.5 left-2.5 px-2 py-0.5 bg-[#181513] text-[#C8B28B] font-mono text-xs font-bold dark-section">
                     {exp.number}
                   </div>
                   <div className="absolute top-2.5 right-2.5 p-1 bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity">
