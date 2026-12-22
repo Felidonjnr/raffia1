@@ -372,7 +372,7 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ initialSection = 'abou
           ))}
         </div>
 
-        <div className="p-6 bg-[#241A14] text-[#F3EBDD] text-center border border-[#C8A978]/30">
+        <div className="p-6 bg-[#241A14] text-[#F3EBDD] dark-section text-center border border-[#C8A978]/30">
           <p className="font-sans text-sm uppercase tracking-wider text-[#C8A978] mb-1 font-bold">THE GOAL IS SIMPLE</p>
           <p className="font-editorial text-xl sm:text-2xl font-light">
             Create value from what we already have—and open the door to what is possible.
@@ -436,7 +436,7 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ initialSection = 'abou
       </section>
 
       {/* Closing Statement (PDF Page 9) */}
-      <section className="project-close py-24 text-center bg-[#11100E] text-white">
+      <section className="project-close py-24 text-center bg-[#11100E] text-white dark-section">
         <p className="text-xs font-sans text-[#C8A978] tracking-widest uppercase font-bold mb-2">THE INVITATION</p>
         <h2 className="text-3xl sm:text-5xl font-black">
           THAT IS THE LEGACY.<br />
