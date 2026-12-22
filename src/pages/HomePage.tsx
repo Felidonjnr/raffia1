@@ -16,49 +16,35 @@ interface HomePageProps {
   onSelectProduct: (slug: string) => void;
 }
 
-// 05. LEGACY YEAR - 6 Programmes from PDF Page 4
+// LEGACY YEAR PROGRAMMES
 const LEGACY_STAGES = [
   {
-    title: 'DISCOVER',
-    subtitle: 'Raffia School Programme',
-    desc: 'Children discover raffia, heritage, craft, Utta, music, storytelling, nature and creativity.',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg',
+    title: 'IMAGINE & BUILD',
+    subtitle: 'Young Raffia Innovators / Raffia Incubation and Training Program',
+    desc: 'Young people explore what raffia can become, while ideas are developed into practical skills, products, businesses and opportunities.',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/9/99/Panel%2C_Bushong_people%2C_mid-20th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_openwork_embroidery%2C_and_wrapping%2C_HMA.JPG',
     timeframe: 'PROGRAMME 01',
   },
   {
-    title: 'IMAGINE',
-    subtitle: 'Young Raffia Innovators',
-    desc: 'Young people ask: "What can raffia become in the future?"',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/9/99/Panel%2C_Bushong_people%2C_mid-20th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_openwork_embroidery%2C_and_wrapping%2C_HMA.JPG',
-    timeframe: 'PROGRAMME 02',
-  },
-  {
-    title: 'CREATE',
-    subtitle: 'Raffia Design Challenge',
-    desc: 'Artisans, designers and creatives turn heritage into new products, fashion, art, performance and design.',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/9/96/Woman%27s_ceremonial_overskirt%2C_Shoowa%2C_late_19th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_cut-pile_embroidery%2C_HMA.JPG',
-    timeframe: 'PROGRAMME 03',
-  },
-  {
-    title: 'BUILD',
-    subtitle: 'Raffia Incubation and Training Program',
-    desc: 'Strong ideas become products, businesses, partnerships and livelihoods.',
+    title: 'WOVEN',
+    subtitle: 'WOVEN: THE MUSICAL',
+    desc: 'A theatrical celebration of raffia heritage through music, movement, performance and storytelling.',
     image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg',
-    timeframe: 'PROGRAMME 04',
+    timeframe: 'PROGRAMME 02',
   },
   {
     title: 'CELEBRATE',
     subtitle: 'Raffia Festival',
     desc: 'The community and the world experience the culture, creativity, products and opportunities created throughout the year.',
     image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg',
-    timeframe: 'PROGRAMME 05',
+    timeframe: 'PROGRAMME 03',
   },
   {
     title: 'PASS IT ON',
     subtitle: 'The Next Legacy Year',
     desc: 'New students, artisans, designers and entrepreneurs enter the ecosystem. The cycle continues.',
     image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Raffia_hand_bag.jpg/1000px-Raffia_hand_bag.jpg',
-    timeframe: 'PROGRAMME 06',
+    timeframe: 'PROGRAMME 04',
   },
 ];
 
@@ -347,12 +333,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
             </MotionReveal>
             <MotionReveal direction="up" delay={0.15}>
               <p className="max-w-md text-sm sm:text-base text-[#73695E] leading-relaxed font-sans">
-                The strongest part of the Raffia Legacy Project is what happens before and after the festival. Six connected programmes create a continuous journey.
+                The strongest part of the Raffia Legacy Project is what happens before and after the festival. Four connected programmes create a continuous journey.
               </p>
             </MotionReveal>
           </div>
 
-          {/* 6 Programmes Grid */}
+          {/* 4 Programmes Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 relative z-10">
             {LEGACY_STAGES.map((st) => (
               <motion.div
