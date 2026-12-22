@@ -4,7 +4,7 @@ import { JOURNAL_CATEGORIES, JournalPost, formatJournalDate, journalSlug } from 
 
 type Props = { client: any; userId?: string };
 type Draft = Partial<JournalPost> & { tagsText: string };
-const blankDraft = (): Draft => ({ title: '', slug: '', excerpt: '', body: '', category: JOURNAL_CATEGORIES[0], tags: [], tagsText: '', featured_image: '', author_name: 'Raffia Legacy Editorial', source_name: '', source_url: '', status: 'draft', published_at: '' });
+const blankDraft = (): Draft => ({ title: '', slug: '', excerpt: '', body: '', category: JOURNAL_CATEGORIES[0], tags: [], tagsText: '', featured_image: '', author_name: 'Raffia Legacy Editorial', source_name: '', source_url: '', status: 'draft', published_at: '', story_date: '', story_end_date: '' });
 
 export const JournalAdminPanel: React.FC<Props> = ({ client, userId }) => {
   const [posts, setPosts] = useState<JournalPost[]>([]);
@@ -72,6 +72,8 @@ export const JournalAdminPanel: React.FC<Props> = ({ client, userId }) => {
       author_name: String(draft.author_name || '').trim() || 'Raffia Legacy Editorial',
       source_name: String(draft.source_name || '').trim() || null,
       source_url: String(draft.source_url || '').trim() || null,
+      story_date: String(draft.story_date || '').trim() || null,
+      story_end_date: String(draft.story_end_date || '').trim() || null,
       status, published_at: status === 'published' ? publishedAt : draft.published_at ? publishedAt : null,
       seo_title: String(draft.seo_title || '').trim() || null,
       seo_description: String(draft.seo_description || '').trim() || null,
@@ -126,7 +128,9 @@ export const JournalAdminPanel: React.FC<Props> = ({ client, userId }) => {
               <input className={inputClass} placeholder="Or paste a public image URL" value={draft.featured_image || ''} onChange={e => set('featured_image',e.target.value)}/>
             </div>
             <label className="text-xs font-bold uppercase tracking-wider lg:col-span-2">Article body <span className="font-normal normal-case text-[#82776B]">(Markdown headings, paragraphs and lists supported)</span><textarea rows={18} className={inputClass + ' font-mono leading-relaxed'} value={draft.body || ''} onChange={e => set('body',e.target.value)} placeholder="Write the complete story here…"/></label>
-            <label className="text-xs font-bold uppercase tracking-wider">Publication date & time<input type="datetime-local" className={inputClass} value={draft.published_at ? new Date(new Date(draft.published_at).getTime()-new Date(draft.published_at).getTimezoneOffset()*60000).toISOString().slice(0,16) : ''} onChange={e => set('published_at',e.target.value ? new Date(e.target.value).toISOString() : '')}/><span className="mt-1 block text-[11px] font-normal normal-case text-[#82776B]">Uses Nigeria time. A future date schedules the story.</span></label>
+            <label className="text-xs font-bold uppercase tracking-wider">Event / original story date<input type="date" className={inputClass} value={draft.story_date || ''} onChange={e => set('story_date',e.target.value)}/><span className="mt-1 block text-[11px] font-normal normal-case text-[#82776B]">Use the actual event date or original date of the news. This is the date readers will see.</span></label>
+            <label className="text-xs font-bold uppercase tracking-wider">Event end date <span className="font-normal normal-case text-[#82776B]">(optional)</span><input type="date" className={inputClass} value={draft.story_end_date || ''} onChange={e => set('story_end_date',e.target.value)}/></label>
+            <label className="text-xs font-bold uppercase tracking-wider">Website publication date & time<input type="datetime-local" className={inputClass} value={draft.published_at ? new Date(new Date(draft.published_at).getTime()-new Date(draft.published_at).getTimezoneOffset()*60000).toISOString().slice(0,16) : ''} onChange={e => set('published_at',e.target.value ? new Date(e.target.value).toISOString() : '')}/><span className="mt-1 block text-[11px] font-normal normal-case text-[#82776B]">Uses Nigeria time. A future date schedules the story.</span></label>
             <div className="flex items-end gap-3"><button onClick={() => setPreview(v=>!v)} className="inline-flex min-h-11 items-center gap-2 border border-[#241A14]/20 px-4 text-xs font-bold uppercase tracking-wider"><Eye size={15}/>{preview ? 'Hide preview' : 'Preview'}</button></div>
             <label className="text-xs font-bold uppercase tracking-wider lg:col-span-2">SEO title<input className={inputClass} value={draft.seo_title || ''} onChange={e => set('seo_title',e.target.value)}/></label>
             <label className="text-xs font-bold uppercase tracking-wider lg:col-span-2">SEO description<textarea rows={2} className={inputClass} value={draft.seo_description || ''} onChange={e => set('seo_description',e.target.value)}/></label>
