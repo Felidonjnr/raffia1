@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, CalendarDays, Search, Share2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
-import { JOURNAL_CATEGORIES, JournalPost, formatJournalDate } from '../lib/journal';
+import { JOURNAL_CATEGORIES, JournalPost, formatJournalDate, formatJournalStoryDate } from '../lib/journal';
 import { ViewRoute } from '../types';
 
 type Props = { slug?: string; onNavigate: (route: ViewRoute) => void };
@@ -26,7 +26,7 @@ const StoryCard: React.FC<{ post: JournalPost; onClick: () => void; featured?: b
       <span className="absolute left-4 top-4 bg-[#F3EBDD] px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#B65332]">{post.category}</span>
     </div>
     <div className="pt-5">
-      <div className="mb-3 flex items-center gap-2 text-[11px] uppercase tracking-wider text-[#82776B]"><CalendarDays size={13}/>{formatJournalDate(post.published_at)}</div>
+      <div className="mb-3 flex items-center gap-2 text-[11px] uppercase tracking-wider text-[#82776B]"><CalendarDays size={13}/>{formatJournalStoryDate(post.story_date, post.story_end_date, post.published_at)}</div>
       <h3 className={`font-bold leading-snug text-[#17120F] transition group-hover:text-[#B65332] ${featured ? 'text-3xl sm:text-4xl' : 'text-xl sm:text-2xl'}`}>{post.title}</h3>
       <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[#73695E]">{post.excerpt}</p>
       <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#B65332]">Read story <ArrowUpRight size={15}/></span>
@@ -57,7 +57,7 @@ export const JournalPage: React.FC<Props> = ({ slug, onNavigate }) => {
           setLoading(false);
         }
       } else {
-        const { data, error: fetchError } = await supabase.from('journal_posts').select('*').eq('status', 'published').lte('published_at', new Date().toISOString()).order('published_at', { ascending: false }).limit(100);
+        const { data, error: fetchError } = await supabase.from('journal_posts').select('*').eq('status', 'published').lte('published_at', new Date().toISOString()).order('story_date', { ascending: false, nullsFirst: false }).order('published_at', { ascending: false }).limit(100);
         if (active) {
           if (fetchError) setError('The journal is temporarily unavailable. Please try again later.');
           else setPosts((data || []) as JournalPost[]);
@@ -134,7 +134,7 @@ export const JournalPage: React.FC<Props> = ({ slug, onNavigate }) => {
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#D6B985]">{article.category}</p>
               <h1 className="mt-5 max-w-5xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">{article.title}</h1>
               <p className="mt-6 max-w-3xl text-lg leading-relaxed text-white/75">{article.excerpt}</p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs uppercase tracking-wider text-white/60"><span>By {article.author_name || 'Raffia Legacy Editorial'}</span><span className="inline-flex items-center gap-2"><CalendarDays size={14}/>{formatJournalDate(article.published_at)}</span><button onClick={shareStory} className="inline-flex items-center gap-2 text-[#D6B985]"><Share2 size={14}/> Share story</button></div>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs uppercase tracking-wider text-white/60"><span>By {article.author_name || 'Raffia Legacy Editorial'}</span><span className="inline-flex items-center gap-2"><CalendarDays size={14}/>{formatJournalStoryDate(article.story_date, article.story_end_date, article.published_at)}</span><button onClick={shareStory} className="inline-flex items-center gap-2 text-[#D6B985]"><Share2 size={14}/> Share story</button></div>
             </div>
           </header>
           {article.featured_image && <div className="mx-auto -mt-1 max-w-[1280px] px-0 sm:px-6"><img src={article.featured_image} alt={article.title} className="max-h-[650px] w-full object-cover"/></div>}
