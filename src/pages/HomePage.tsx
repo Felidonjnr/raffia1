@@ -428,7 +428,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
 
           <div className="p-6 bg-[#241A14] text-[#F3EBDD] text-center border border-[#C8A978]/30">
             <p className="font-sans text-xs uppercase tracking-widest text-[#C8A978] mb-1 font-bold">THE GOAL IS SIMPLE</p>
-            <p className="font-editorial text-xl sm:text-2xl font-light">
+            <p className="font-editorial text-xl sm:text-2xl font-light text-white">
               Create value from what we already have—and open the door to what is possible.
             </p>
           </div>
