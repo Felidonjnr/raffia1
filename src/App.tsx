@@ -26,6 +26,7 @@ const IncubatorPage = lazy(() => import('./pages/IncubatorPage').then((module) =
 const GetInvolvedPage = lazy(() => import('./pages/GetInvolvedPage').then((module) => ({ default: module.GetInvolvedPage })));
 const RaffiaPage = lazy(() => import('./pages/RaffiaPage').then((module) => ({ default: module.RaffiaPage })));
 const ExplorePage = lazy(() => import('./pages/ExplorePage').then((module) => ({ default: module.ExplorePage })));
+const JournalPage = lazy(() => import('./pages/JournalPage').then((module) => ({ default: module.JournalPage })));
 
 const comingSoon = (title: string, subtitle?: string): ViewRoute => ({
   type: 'coming_soon',
@@ -65,6 +66,8 @@ function routeFromHash(hash: string): ViewRoute {
   if (hash.startsWith('#/legacy-year')) {
     return { type: 'legacy_year' };
   }
+  if (hash.startsWith('#/journal/')) return { type: 'journal', slug: decodeURIComponent(hash.replace('#/journal/', '')) };
+  if (hash === '#/journal') return { type: 'journal' };
   if (hash.startsWith('#/explore')) {
     const section = hash.replace('#/explore', '').replace(/^\//, '') || undefined;
     return { type: 'explore', section };
@@ -111,6 +114,7 @@ export default function App() {
     else if (route.type === 'get_involved') window.location.hash = route.section ? `#/get-involved/${route.section}` : '#/get-involved';
     else if (route.type === 'raffia') window.location.hash = route.topicSlug ? `#/raffia/${route.topicSlug}` : '#/raffia';
     else if (route.type === 'explore') window.location.hash = route.section ? `#/explore/${route.section}` : '#/explore';
+    else if (route.type === 'journal') window.location.hash = route.slug ? `#/journal/${encodeURIComponent(route.slug)}` : '#/journal';
     else if (route.type === 'project') window.location.hash = route.section ? `#/project/${route.section}` : '#/project';
     else if (route.type === 'coming_soon') {
       window.history.replaceState({}, '', window.location.pathname + '#/coming-soon');
@@ -124,6 +128,7 @@ export default function App() {
     if (currentRoute.type === 'project') return `project-${currentRoute.section || 'about'}`;
     if (currentRoute.type === 'raffia') return `raffia-${currentRoute.topicSlug || 'all'}`;
     if (currentRoute.type === 'explore') return `explore-${currentRoute.section || 'all'}`;
+    if (currentRoute.type === 'journal') return `journal-${currentRoute.slug || 'all'}`;
     if (currentRoute.type === 'get_involved') return `get-involved-${currentRoute.section || 'partner'}`;
     if (currentRoute.type === 'coming_soon') return `coming-soon-${currentRoute.title}`;
     return currentRoute.type;
@@ -236,7 +241,7 @@ export default function App() {
                 currentRoute.type !== 'incubator' &&
                 currentRoute.type !== 'legacy_year' &&
                 currentRoute.type !== 'raffia' &&
-                currentRoute.type !== 'explore' && (
+                currentRoute.type !== 'explore' &&\n                currentRoute.type !== 'journal' && (
                   <ComingSoon
                     title={('title' in currentRoute && currentRoute.title) || 'The Project'}
                     subtitle={('subtitle' in currentRoute && currentRoute.subtitle) || 'This section is currently being prepared for the upcoming launch.'}
