@@ -61,7 +61,7 @@ export const AnalyticsPanel: React.FC<{ client: any }> = ({ client }) => {
             {value === 'today' ? 'Today' : value === '7days' ? '7 days' : value === '30days' ? '30 days' : '90 days'}
           </button>
         ))}
-        <button onClick={load} disabled={loading} className="px-3 py-2 border bg-white text-xs inline-flex items-center gap-2 disabled:opacity-50">
+        <button onClick={load} disabled={loading} className= dark-section"px-3 py-2 border bg-white text-xs inline-flex items-center gap-2 disabled:opacity-50">
           <RefreshCw size={13} className={loading ? 'animate-spin' : ''} /> Refresh
         </button>
       </div>
@@ -99,7 +99,7 @@ export const AnalyticsPanel: React.FC<{ client: any }> = ({ client }) => {
         {report.trend.length ? <>
           <div className="flex items-end gap-1 h-48 border-b border-l border-[#181513]/10 px-2">
             {report.trend.map((item, index) => (
-              <div key={`${item.date}-${index}`} title={`${item.date}: ${number(item.pageViews)} page views`} className="flex-1 bg-[#B84A28]/80 hover:bg-[#181513] min-w-0" style={{ height: `${Math.max(3, item.pageViews / maxViews * 100)}%` }} />
+              <div key={`${item.date}-${index}`} title={`${item.date}: ${number(item.pageViews)} page views`} className="flex-1 bg-[#B84A28]/80 hover:bg-[#181513] min-w-0 dark-section" style={{ height: `${Math.max(3, item.pageViews / maxViews * 100)}%` }} />
             ))}
           </div>
           <div className="flex justify-between text-[10px] text-[#8C7355] mt-2">
