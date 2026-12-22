@@ -2252,4 +2252,11 @@ header.site-nav-scrolled {
 .dark-section .text-white\/85 { color: rgba(243,235,221,.9); }
 .dark-section .text-\[\#C8A978\] { color: #C8A978; }
 .dark-section .text-\[\#B65332\] { color: #B65332; }
-.dark-section .text-black { color: #11100E; }
+.dark-section .text-black,
+.dark-section .text-\\[\\#11100E\\],
+.dark-section .text-\\[\\#17120F\\],
+.dark-section .text-\\[\\#181513\\],
+.dark-section .text-\\[\\#211710\\],
+.dark-section .text-\\[\\#241A14\\] { color: #F3EBDD !important; }
+.dark-section .bg-\\[\\#C8A978\\].text-\\[\\#11100E\\],
+.dark-section .bg-\\[\\#D58A5B\\].text-\\[\\#181513\\] { color: #11100E !important; }
