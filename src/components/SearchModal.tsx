@@ -62,7 +62,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     ? PRODUCTS.filter(
         (p) =>
           p.name.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q) ||
+          (p.category || '').toLowerCase().includes(q) ||
           (p.materials || []).some((m) => m.toLowerCase().includes(q)) ||
           p.maker.name.toLowerCase().includes(q)
       ).slice(0, 4)
@@ -72,7 +72,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     ? MAKERS.filter(
         (m) =>
           m.name.toLowerCase().includes(q) ||
-          m.location.toLowerCase().includes(q) ||
+          (m.location || '').toLowerCase().includes(q) ||
           (m.speciality || m.discipline || '').toLowerCase().includes(q)
       )
     : [];
