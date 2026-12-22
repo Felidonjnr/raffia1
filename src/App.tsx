@@ -101,6 +101,9 @@ export default function App() {
   }, []);
 
   const navigateTo = (route: ViewRoute) => {
+    if (route.type !== 'journal' && window.location.pathname.startsWith('/journal')) {
+      window.history.replaceState({}, '', '/');
+    }
     setCurrentRoute(route);
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
