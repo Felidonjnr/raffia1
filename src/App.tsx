@@ -35,6 +35,9 @@ const comingSoon = (title: string, subtitle?: string): ViewRoute => ({
 });
 
 function routeFromHash(hash: string): ViewRoute {
+  const pathname = window.location.pathname.replace(/\\/+$/, '') || '/';
+  if (pathname === '/journal') return { type: 'journal' };
+  if (pathname.startsWith('/journal/')) return { type: 'journal', slug: decodeURIComponent(pathname.slice('/journal/'.length)) };
   if (new URLSearchParams(window.location.search).get('auth') === 'recovery') return { type: 'admin' } as ViewRoute;
   if (hash.startsWith('#/admin')) return { type: 'admin' } as ViewRoute;
   if (hash.startsWith('#/marketplace/')) {
@@ -93,7 +96,8 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onHashChange);
+    return () => { window.removeEventListener('hashchange', onHashChange); window.removeEventListener('popstate', onHashChange); };
   }, []);
 
   const navigateTo = (route: ViewRoute) => {
@@ -114,7 +118,7 @@ export default function App() {
     else if (route.type === 'get_involved') window.location.hash = route.section ? `#/get-involved/${route.section}` : '#/get-involved';
     else if (route.type === 'raffia') window.location.hash = route.topicSlug ? `#/raffia/${route.topicSlug}` : '#/raffia';
     else if (route.type === 'explore') window.location.hash = route.section ? `#/explore/${route.section}` : '#/explore';
-    else if (route.type === 'journal') window.location.hash = route.slug ? `#/journal/${encodeURIComponent(route.slug)}` : '#/journal';
+    else if (route.type === 'journal') window.history.pushState({}, '', route.slug ? `/journal/${encodeURIComponent(route.slug)}` : '/journal');
     else if (route.type === 'project') window.location.hash = route.section ? `#/project/${route.section}` : '#/project';
     else if (route.type === 'coming_soon') {
       window.history.replaceState({}, '', window.location.pathname + '#/coming-soon');
