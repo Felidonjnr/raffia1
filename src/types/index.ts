@@ -121,6 +121,7 @@ export type ViewRoute =
   | { type: 'maker_detail'; slug: string }
   | { type: 'raffia'; topicSlug?: string }
   | { type: 'explore'; section?: string }
+  | { type: 'journal'; slug?: string }
   | { type: 'project'; section?: 'about' | 'vision' | 'legacy-year' | 'programmes' | 'impact' | 'partners' }
   | { type: 'legacy_year' }
   | { type: 'incubator' }
