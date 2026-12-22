@@ -73,7 +73,7 @@ export const RaffiaPage: React.FC<RaffiaPageProps> = ({ topicSlug, onNavigate })
                   onClick={() => onNavigate({ type: 'raffia', topicSlug: topic.slug })}
                   className={`group text-left p-7 sm:p-8 min-h-[250px] border transition-all cursor-pointer flex flex-col justify-between ${active ? 'bg-[#241A14] text-white border-[#C8A978]' : 'bg-[#EAE1D1] border-[#241A14]/15 hover:border-[#B65332]/60'}`}
                 >
-                  <div className="flex items-start justify-between">
+                  <div className= dark-section"flex items-start justify-between">
                     <span className={`text-sm tracking-[0.18em] uppercase font-bold font-sans ${active ? 'text-[#C8A978]' : 'text-[#B65332]'}`}>{topic.kicker}</span>
                     <Icon size={22} className={active ? 'text-[#C8A978]' : 'text-[#B65332]'} />
                   </div>
@@ -91,7 +91,7 @@ export const RaffiaPage: React.FC<RaffiaPageProps> = ({ topicSlug, onNavigate })
         </div>
       </section>
 
-      <section className="bg-[#11100E] text-white py-20 sm:py-28 px-6 lg:px-12">
+      <section className="bg-[#11100E] text-white py-20 sm:py-28 px-6 lg:px-12 dark-section">
         <div className="max-w-[1560px] mx-auto grid lg:grid-cols-2 gap-12 items-end">
           <div>
             <span className="text-sm tracking-widest text-[#C8A978] uppercase font-bold font-sans">FROM KNOWLEDGE TO POSSIBILITY</span>
