@@ -95,7 +95,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </p>
         </div>
       </div>
-      <section className="px-6 sm:px-12 py-16 border-y border-white/10 bg-[#1B130F]">
+      <section className="px-6 sm:px-12 py-16 border-y border-white/10 bg-[#1B130F] dark-section">
         <div className="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-8 items-center">
           <div>
             <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#C8A978] mb-3">THE RAFFIA LEGACY LETTER</p>
@@ -203,7 +203,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="raffia-newsletter-popup-title"
-            className="relative my-auto w-full max-w-[500px] max-h-[calc(100dvh-40px)] overflow-y-auto border border-[#C8A978]/45 bg-[#211710] px-6 py-8 text-white shadow-2xl sm:px-10 sm:py-10"
+            className="relative my-auto w-full max-w-[500px] max-h-[calc(100dvh-40px)] overflow-y-auto border border-[#C8A978]/45 bg-[#211710] px-6 py-8 text-white shadow-2xl sm:px-10 sm:py-10 dark-section"
             style={{ color: '#F7F0E5' }}
           >
             <button type="button" onClick={closePopup} aria-label="Close newsletter popup" className="absolute right-3 top-3 z-10 p-2 text-white/65 transition hover:text-white">
