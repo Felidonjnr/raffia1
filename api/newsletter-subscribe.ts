@@ -53,6 +53,38 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(502).json({ error: "We could not complete your subscription right now. Please try again shortly." });
     }
 
+    // Sync the same validated signup into the shared Google Sheet.
+    // Apps Script upserts by normalized email, so retries never create duplicate rows.
+    const sheetsWebhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
+    const sheetsWebhookSecret = process.env.GOOGLE_SHEETS_WEBHOOK_SECRET;
+    let sheetsSynced = false;
+
+    if (sheetsWebhookUrl && sheetsWebhookSecret) {
+      try {
+        const sheetsResponse = await fetch(sheetsWebhookUrl, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            secret: sheetsWebhookSecret,
+            email,
+            consent: true,
+            source,
+            brevoStatus: "synced",
+            subscribedAt: new Date().toISOString(),
+          }),
+        });
+        const sheetsResult = await sheetsResponse.json().catch(() => ({}));
+        sheetsSynced = sheetsResponse.ok && sheetsResult?.ok === true;
+        if (!sheetsSynced) {
+          console.error("Newsletter Google Sheets sync failed:", sheetsResponse.status, sheetsResult);
+        }
+      } catch (sheetsError) {
+        console.error("Newsletter Google Sheets sync failed:", sheetsError);
+      }
+    } else {
+      console.error("Newsletter Google Sheets sync skipped: webhook URL or secret is missing.");
+    }
+
     // Mirror the successful signup into the protected Raffia subscriber table.
     // The Edge Function records consent before attempting its idempotent Brevo sync.
     const supabaseUrl = process.env.VITE_SUPABASE_URL;
@@ -72,7 +104,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       console.error("Newsletter database mirror skipped: Supabase URL or publishable key is missing.");
     }
 
-    return res.status(200).json({ ok: true, synced: true });
+    return res.status(200).json({ ok: true, synced: true, sheetsSynced });
   } catch (error) {
     console.error("Newsletter subscription error:", error);
     return res.status(500).json({ error: "Unable to process your subscription right now." });
