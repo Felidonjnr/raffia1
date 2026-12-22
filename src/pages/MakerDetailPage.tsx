@@ -115,7 +115,7 @@ export const MakerDetailPage: React.FC<MakerDetailPageProps> = ({
             <div className="pt-2">
               <button
                 onClick={() => openInquiry('PARTNER')}
-                className="px-6 py-3.5 bg-[#181513] text-[#FAF7F2] text-xs font-mono uppercase tracking-widest hover:bg-[#B84A28] transition-colors cursor-pointer"
+                className="px-6 py-3.5 bg-[#181513] text-[#FAF7F2] text-xs font-mono uppercase tracking-widest hover:bg-[#B84A28] transition-colors cursor-pointer dark-section"
               >
                 Inquire / Connect With Makers
               </button>
