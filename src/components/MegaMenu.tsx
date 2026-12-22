@@ -81,22 +81,19 @@ const MENUS: Record<MegaMenuTab, MenuData> = {
       { label: 'Traditional Craft', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'Traditional raffia craft and handmade pieces.' },
       { label: 'Art & Textiles', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Woman%27s_ceremonial_overskirt%2C_Shoowa%2C_late_19th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_cut-pile_embroidery%2C_HMA.JPG/1280px-Woman%27s_ceremonial_overskirt%2C_Shoowa%2C_late_19th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_cut-pile_embroidery%2C_HMA.JPG', caption: 'Textile panels and woven expressions.' },
       { label: 'Makers & Brands', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'Connect directly with artisans, designers and creators.' },
+      { label: 'Events', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'Discover events, gatherings and experiences connected to the Raffia community.' },
     ],
   },
   'THE FESTIVAL': {
     title: 'The Raffia Festival',
-    category: 'THE HEART OF THE LEGACY · COMING SOON',
+    category: 'THE FESTIVAL · CULTURE · CELEBRATION',
     defaultImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg',
     defaultCaption: 'The flagship event bringing communities, artisans, farmers, designers, artists, young people, businesses, visitors and investors together.',
     items: [
-      { label: 'The Flagship Event', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'A celebration of what raffia can inspire.' },
-      { label: 'Raffia Parade', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'A colourful public celebration of culture and creativity.' },
-      { label: 'Raffia Economy Summit', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg', caption: 'Conversations around business, investment, policy, innovation and opportunity.' },
-      { label: 'Innovation Lab', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'Explore what raffia could become next.' },
-      { label: 'Art & Design Biennale', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg', caption: 'New ideas, new materials and creative interpretations of raffia.' },
-      { label: 'Fashion Show', image: 'https://upload.wikimedia.org/wikipedia/commons/9/96/Woman%27s_ceremonial_overskirt%2C_Shoowa%2C_late_19th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_cut-pile_embroidery%2C_HMA.JPG', caption: 'Where traditional techniques meet contemporary fashion.' },
-      { label: 'Dance & Performance', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg', caption: 'Utta, traditional performance and contemporary expression.' },
+      { label: 'Get Your Ticket', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'Get access to the Raffia Festival and its experiences.' },
+      { label: 'Become a Vendor', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg', caption: 'Showcase and sell your products at the Raffia Festival.' },
       { label: 'Raffia Village', image: 'https://upload.wikimedia.org/wikipedia/commons/9/99/Panel%2C_Bushong_people%2C_mid-20th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_openwork_embroidery%2C_and_wrapping%2C_HMA.JPG', caption: 'Step into the world of raffia—from palm to craft.' },
+      { label: 'Dance', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg', caption: 'Utta, traditional performance and contemporary expression.' },
     ],
   },
   'GET INVOLVED': {
@@ -140,6 +137,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ activeTab, onClose, onNaviga
         'Art & Textiles': 'ART & TEXTILES',
       };
       if (itemLabel === 'Makers & Brands') onNavigate({ type: 'makers' });
+      else if (itemLabel === 'Events') onNavigate({ type: 'coming_soon', title: 'Events', subtitle: 'Discover events and experiences connected to the Raffia community.' });
       else onNavigate({ type: 'marketplace', category: categoryMap[itemLabel] || 'ALL' });
       return;
     }
@@ -156,7 +154,8 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ activeTab, onClose, onNaviga
       return;
     }
     if (activeTab === 'THE FESTIVAL') {
-      onNavigate({ type: 'festival' });
+      if (itemLabel === 'Become a Vendor') onNavigate({ type: 'makers' });
+      else onNavigate({ type: 'festival' });
       return;
     }
     if (activeTab === 'RAFFIA') {
