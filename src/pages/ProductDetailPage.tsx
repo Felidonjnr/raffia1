@@ -41,7 +41,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   const currentImage = product?.gallery?.[selectedGalleryIdx] || product?.image || '';
 
   if (loading) return <div className="min-h-screen bg-[#FAF7F2] grid place-items-center text-[#57524E]">Loading creation…</div>;
-  if (!product) return <div className="min-h-screen bg-[#FAF7F2] grid place-items-center p-6"><div className="text-center"><h1 className="font-editorial text-4xl mb-3">Creation not found</h1><button onClick={()=>onNavigate({type:'marketplace'})} className="px-5 py-3 bg-[#181513] text-white text-xs uppercase tracking-widest">Return to Marketplace</button></div></div>;
+  if (!product) return <div className="min-h-screen bg-[#FAF7F2] grid place-items-center p-6"><div className="text-center"><h1 className="font-editorial text-4xl mb-3">Creation not found</h1><button onClick={()=>onNavigate({type:'marketplace'})} className="px-5 py-3 bg-[#181513] text-white text-xs uppercase tracking-widest dark-section">Return to Marketplace</button></div></div>;
 
   return (
     <div className="product-detail-page min-h-screen bg-[#FAF7F2] pb-24">
@@ -175,7 +175,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 <button
                   onClick={handleAddToBag}
-                  className="w-full py-4 border border-[#181513] text-[#181513] text-xs font-mono uppercase tracking-widest hover:bg-[#181513] hover:text-[#FAF7F2] transition-colors cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-4 border border-[#181513] text-[#181513] text-xs font-mono uppercase tracking-widest hover:bg-[#181513] hover:text-[#FAF7F2] transition-colors cursor-pointer flex items-center justify-center gap-2 dark-section"
                 >
                   <span>Add to Bag</span>
                 </button>
