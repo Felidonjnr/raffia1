@@ -27,7 +27,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({ section, onNavigate })
 
   return (
     <div className="min-h-screen bg-[#F3EBDD] text-[#11100E] pb-28">
-      <section className="relative overflow-hidden bg-[#11100E] text-white">
+      <section className="relative overflow-hidden bg-[#11100E] text-white dark-section">
         <div className="absolute inset-0 opacity-30">
           <img
             src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1600px-Raffia_Basket_Making.jpg"
@@ -65,7 +65,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({ section, onNavigate })
           <motion.section
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-10 bg-[#241A14] text-[#F3EBDD] p-8 sm:p-12 border border-[#C8A978]/30"
+            className="mb-10 bg-[#241A14] text-[#F3EBDD] dark-section p-8 sm:p-12 border border-[#C8A978]/30"
           >
             <button
               onClick={() => onNavigate({ type: 'explore' })}
