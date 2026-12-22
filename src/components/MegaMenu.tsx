@@ -182,7 +182,9 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ activeTab, onClose, onNaviga
         'Photo Stories': 'photo-stories',
         'Opportunities': 'opportunities',
       };
-      if (itemLabel === 'People & Makers') {
+      if (itemLabel === 'Journal') {
+        onNavigate({ type: 'journal' });
+      } else if (itemLabel === 'People & Makers') {
         onNavigate({ type: 'makers' });
       } else {
         onNavigate({ type: 'explore', section: sectionMap[itemLabel] });
