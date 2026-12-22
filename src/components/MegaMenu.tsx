@@ -12,294 +12,116 @@ interface MegaMenuProps {
   onKeepOpen?: () => void;
 }
 
-interface MenuData {
-  title: string;
-  category: string;
-  defaultImage: string;
-  defaultCaption: string;
-  items: {
-    label: string;
-    image?: string;
-    caption?: string;
-  }[];
-}
+interface MenuItem { label: string; caption: string; route: ViewRoute; }
+interface MenuData { title: string; category: string; image: string; caption: string; items: MenuItem[]; }
+
+const HERITAGE_IMAGE = 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg';
+const CRAFT_IMAGE = 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Raffia_hand_bag.jpg/1000px-Raffia_hand_bag.jpg';
 
 const MENUS: Record<MegaMenuTab, MenuData> = {
   'THE PROJECT': {
-    title: 'The Raffia Legacy Project',
-    category: 'CULTURE | CREATIVITY | ENTERPRISE | COMMUNITY',
-    defaultImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Raffia_hand_bag.jpg/1000px-Raffia_hand_bag.jpg',
-    defaultCaption: 'A year-round of activities celebrating raffia as a symbol of African heritage, sustainable creativity, innovation and economic opportunity.',
+    title: 'The Raffia Legacy Project', category: 'CULTURE · CREATIVITY · ENTERPRISE · COMMUNITY',
+    image: HERITAGE_IMAGE, caption: 'A platform connecting raffia heritage with contemporary creativity and economic opportunity.',
     items: [
-      { label: 'About the Project', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Raffia_hand_bag.jpg/1000px-Raffia_hand_bag.jpg', caption: 'From palm to product. Culture to commerce. Heritage to opportunity.' },
-      { label: 'Our Vision', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Woman%27s_ceremonial_overskirt%2C_Shoowa%2C_late_19th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_cut-pile_embroidery%2C_HMA.JPG/1280px-Woman%27s_ceremonial_overskirt%2C_Shoowa%2C_late_19th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_cut-pile_embroidery%2C_HMA.JPG', caption: 'Culture, Creativity, Opportunity, Tourism and Legacy.' },
-      { label: 'The Legacy Year', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'The festival is only the beginning. Six connected programmes create a continuous journey.' },
-      { label: 'Our Programmes', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg', caption: 'School Programme, Young Innovators, Design Challenge, Incubator, Festival and The Next Legacy Year.' },
-      { label: 'Why This Matters', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Raffia_hand_bag.jpg/1000px-Raffia_hand_bag.jpg', caption: 'Create value from what we already have—and open the door to what is possible.' },
-      { label: 'Partnerships', image: 'https://upload.wikimedia.org/wikipedia/commons/9/99/Panel%2C_Bushong_people%2C_mid-20th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_openwork_embroidery%2C_and_wrapping%2C_HMA.JPG', caption: 'There is a place for you in the legacy. We are looking for collaborators, not just cheques.' },
+      { label: 'About the Project', caption: 'The purpose and story behind the project.', route: { type: 'project', section: 'about' } },
+      { label: 'Our Vision', caption: 'The future we are working to build.', route: { type: 'project', section: 'vision' } },
+      { label: 'Our Programmes', caption: 'The three connected programmes.', route: { type: 'project', section: 'programmes' } },
+      { label: 'Why This Matters', caption: 'The cultural and economic value of raffia.', route: { type: 'project', section: 'impact' } },
+      { label: 'Partnerships', caption: 'Work with us to grow the legacy.', route: { type: 'project', section: 'partners' } },
     ],
   },
   'RAFFIA': {
-    title: 'Discover Raffia',
-    category: 'WHY RAFFIA? · MORE THAN A MATERIAL',
-    defaultImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg',
-    defaultCaption: 'Raffia is more than a material. It carries history, skill, identity and possibility.',
+    title: 'Discover Raffia', category: 'THE MATERIAL · ITS HERITAGE · ITS POSSIBILITIES',
+    image: HERITAGE_IMAGE, caption: 'Explore raffia through history, knowledge, culture, creativity and enterprise.',
     items: [
-      { label: 'Why Raffia?', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'Raffia carries history, skill, identity and possibility.' },
-      { label: 'Traditional Knowledge', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'Connecting traditional knowledge with contemporary fashion, art, design, tourism, technology and enterprise.' },
-      { label: 'Culture & Identity', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'Stories, traditions, ceremony, and community identity.' },
-      { label: 'Creativity & Performance', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Woman%27s_ceremonial_overskirt%2C_Shoowa%2C_late_19th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_cut-pile_embroidery%2C_HMA.JPG/1280px-Woman%27s_ceremonial_overskirt%2C_Shoowa%2C_late_19th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_cut-pile_embroidery%2C_HMA.JPG', caption: 'Fashion, art, design, music and performance.' },
-      { label: 'Opportunity & Enterprise', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg', caption: 'Skills, markets, investment and enterprise.' },
-      { label: 'Tourism & Experiences', image: 'https://upload.wikimedia.org/wikipedia/commons/9/99/Panel%2C_Bushong_people%2C_mid-20th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_openwork_embroidery%2C_and_wrapping%2C_HMA.JPG', caption: 'Experiences that give people a reason to visit and stay.' },
+      { label: 'What is Raffia?', caption: 'Start with the material at the heart of the project.', route: { type: 'raffia', topicSlug: 'what-is-raffia' } },
+      { label: 'History & Heritage', caption: 'Raffia as a carrier of identity and inherited knowledge.', route: { type: 'raffia', topicSlug: 'history-heritage' } },
+      { label: 'Traditional Knowledge', caption: 'Techniques and practices passed between generations.', route: { type: 'raffia', topicSlug: 'traditional-knowledge' } },
+      { label: 'Culture & Identity', caption: 'Cultural expression, design and contemporary making.', route: { type: 'raffia', topicSlug: 'raffia-culture' } },
+      { label: 'Raffia & Enterprise', caption: 'Products, markets, skills and creative enterprise.', route: { type: 'raffia', topicSlug: 'raffia-enterprise' } },
+      { label: 'Future of Raffia', caption: 'New applications, technologies and possibilities.', route: { type: 'raffia', topicSlug: 'future-of-raffia' } },
     ],
   },
   'EXPLORE': {
-    title: 'Explore the Legacy',
-    category: 'STORIES · PEOPLE · RECORD · OPPORTUNITIES',
-    defaultImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg',
-    defaultCaption: 'Go deeper into the stories, people, creative work and records that grow around the Raffia Legacy Project.',
+    title: 'Explore the Legacy', category: 'STORIES · PEOPLE · DOCUMENTATION',
+    image: CRAFT_IMAGE, caption: 'Discover the people and stories shaping the Raffia Legacy Project.',
     items: [
-      { label: 'Raffia Stories', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'Stories from the people, places, practices and possibilities connected to raffia.' },
-      { label: 'People & Makers', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'Meet the artisans, creatives, communities and people shaping the legacy.' },
-      { label: 'Journal', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Raffia_hand_bag.jpg/1000px-Raffia_hand_bag.jpg', caption: 'Project stories, reflections, updates and deeper conversations.' },
-      { label: 'Global Raffia', image: 'https://upload.wikimedia.org/wikipedia/commons/9/99/Panel%2C_Bushong_people%2C_mid-20th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_openwork_embroidery%2C_and_wrapping%2C_HMA.JPG', caption: 'Raffia across cultures, practices and creative contexts.' },
-      { label: 'Archive', image: 'https://upload.wikimedia.org/wikipedia/commons/9/99/Panel%2C_Bushong_people%2C_mid-20th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_openwork_embroidery%2C_and_wrapping%2C_HMA.JPG', caption: 'A living record of what we learn, create and pass on.' },
-      { label: 'Exhibitions', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg', caption: 'Exhibitions, creative works and curated presentations.' },
-      { label: 'Videos', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'Documentaries, conversations, performances and moving-image stories.' },
-      { label: 'Photo Stories', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Raffia_hand_bag.jpg/1000px-Raffia_hand_bag.jpg', caption: 'Visual stories documenting people, process, place and product.' },
-      { label: 'Opportunities', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg', caption: 'A space for opportunities connected to the Raffia Legacy Project.' },
+      { label: 'News & Journal', caption: 'Project updates, raffia news, features and research.', route: { type: 'journal' } },
+      { label: 'People & Makers', caption: 'Meet artisans, creatives and businesses.', route: { type: 'makers' } },
+      { label: 'Raffia Knowledge Hub', caption: 'Explore raffia heritage, knowledge and applications.', route: { type: 'raffia' } },
     ],
   },
   'MARKETPLACE': {
-    title: 'Raffia Marketplace',
-    category: 'BUY · SELL · DISCOVER · CONNECT',
-    defaultImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg',
-    defaultCaption: 'Buy, sell, discover and connect with makers and brands.',
+    title: 'Raffia Marketplace', category: 'DISCOVER · SHOP · CONNECT',
+    image: CRAFT_IMAGE, caption: 'Discover raffia products and connect with the people who make them.',
     items: [
-      { label: 'Shop All Products', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg', caption: 'Explore products, objects and creations.' },
-      { label: 'Objects & Living', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Raffia_hand_bag.jpg/1000px-Raffia_hand_bag.jpg', caption: 'Vessels, table textiles and lifestyle accents.' },
-      { label: 'Traditional Craft', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'Traditional raffia craft and handmade pieces.' },
-      { label: 'Art & Textiles', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Woman%27s_ceremonial_overskirt%2C_Shoowa%2C_late_19th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_cut-pile_embroidery%2C_HMA.JPG/1280px-Woman%27s_ceremonial_overskirt%2C_Shoowa%2C_late_19th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_cut-pile_embroidery%2C_HMA.JPG', caption: 'Textile panels and woven expressions.' },
-      { label: 'Makers & Brands', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'Connect directly with artisans, designers and creators.' },
-      { label: 'Events', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'Discover events, gatherings and experiences connected to the Raffia community.' },
+      { label: 'Shop All Products', caption: 'Browse the marketplace collection.', route: { type: 'marketplace' } },
+      { label: 'Meet the Makers', caption: 'Discover the artisans and brands behind the work.', route: { type: 'makers' } },
     ],
   },
   'THE FESTIVAL': {
-    title: 'The Raffia Festival',
-    category: 'THE FESTIVAL · CULTURE · CELEBRATION',
-    defaultImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg',
-    defaultCaption: 'The flagship event bringing communities, artisans, farmers, designers, artists, young people, businesses, visitors and investors together.',
+    title: 'The Raffia Festival', category: 'CULTURE · CELEBRATION · COMMUNITY',
+    image: HERITAGE_IMAGE, caption: 'The flagship celebration bringing raffia culture, creativity and enterprise together.',
     items: [
-      { label: 'Get Your Ticket', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'Get access to the Raffia Festival and its experiences.' },
-      { label: 'Become a Vendor', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg', caption: 'Showcase and sell your products at the Raffia Festival.' },
-      { label: 'Raffia Village', image: 'https://upload.wikimedia.org/wikipedia/commons/9/99/Panel%2C_Bushong_people%2C_mid-20th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_openwork_embroidery%2C_and_wrapping%2C_HMA.JPG', caption: 'Step into the world of raffia—from palm to craft.' },
-      { label: 'Dance', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg', caption: 'Utta, traditional performance and contemporary expression.' },
+      { label: 'Festival Overview', caption: 'Discover the festival and its experiences.', route: { type: 'festival' } },
+      { label: 'Tickets & Registration', caption: 'View available event registration options.', route: { type: 'festival' } },
+      { label: 'Become a Vendor', caption: 'Register your interest as a maker or vendor.', route: { type: 'get_involved', section: 'maker' } },
     ],
   },
   'GET INVOLVED': {
-    title: 'There is a Place for You',
-    category: 'PARTNERSHIP & SPONSORSHIP OPPORTUNITIES',
-    defaultImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg',
-    defaultCaption: 'We welcome partners who want to help build something meaningful. We are looking for collaborators, not just cheques.',
+    title: 'Be Part of the Legacy', category: 'PARTNERSHIP · PARTICIPATION · SUPPORT',
+    image: CRAFT_IMAGE, caption: 'Bring your expertise, resources and creativity into the Raffia Legacy Project.',
     items: [
-      { label: 'Festival Sponsors', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'Support the flagship Raffia Festival and connect your brand with culture and community.' },
-      { label: 'Programme Sponsors', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'Support School Programmes, Innovators, Design Challenge, Summit and Workshops.' },
-      { label: 'Legacy Partners', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg', caption: 'Support the year-round ecosystem: Academy, Lab, Market, Research and Network.' },
-      { label: 'Knowledge Partners', image: 'https://upload.wikimedia.org/wikipedia/commons/9/99/Panel%2C_Bushong_people%2C_mid-20th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_openwork_embroidery%2C_and_wrapping%2C_HMA.JPG', caption: 'Bring expertise, research, training, technology or mentorship.' },
-      { label: 'Media & Creative Partners', image: 'https://upload.wikimedia.org/wikipedia/commons/9/96/Woman%27s_ceremonial_overskirt%2C_Shoowa%2C_late_19th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_cut-pile_embroidery%2C_HMA.JPG', caption: 'Help tell the story through film, photography, publishing and storytelling.' },
-      { label: 'Tourism & Destination Partners', image: 'https://upload.wikimedia.org/wikipedia/commons/9/99/Panel%2C_Bushong_people%2C_mid-20th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_openwork_embroidery%2C_and_wrapping%2C_HMA.JPG', caption: 'Help develop experiences that bring visitors into the world of raffia.' },
+      { label: 'Become a Partner', caption: 'Build a meaningful institutional or strategic partnership.', route: { type: 'get_involved', section: 'partner' } },
+      { label: 'Sponsor the Project', caption: 'Support the programmes and festival.', route: { type: 'get_involved', section: 'sponsor' } },
+      { label: 'Become a Maker', caption: 'Join the network of raffia makers and creatives.', route: { type: 'get_involved', section: 'maker' } },
+      { label: 'Volunteer', caption: 'Contribute your time and skills.', route: { type: 'get_involved', section: 'volunteer' } },
     ],
   },
 };
 
 export const MegaMenu: React.FC<MegaMenuProps> = ({ activeTab, onClose, onNavigate, onKeepOpen }) => {
-  // Hooks must run in the same order whether the menu is open or closed.
-  const [hoveredItem, setHoveredItem] = useState<{ label: string; image?: string; caption?: string } | null>(null);
-
-  useEffect(() => {
-    setHoveredItem(null);
-  }, [activeTab]);
-
+  const [hoveredItem, setHoveredItem] = useState<MenuItem | null>(null);
+  useEffect(() => { setHoveredItem(null); }, [activeTab]);
   if (!activeTab) return null;
   const menu = MENUS[activeTab];
-
-  const activeImage = hoveredItem?.image || menu.defaultImage;
-  const activeCaption = hoveredItem?.caption || menu.defaultCaption;
-  const activeHeadline = hoveredItem?.label || menu.title;
-
-  const clickItem = (itemLabel: string) => {
-    onClose();
-    if (activeTab === 'MARKETPLACE') {
-      const categoryMap: Record<string, 'ALL' | 'OBJECTS & LIVING' | 'TRADITIONAL CRAFT' | 'ART & TEXTILES'> = {
-        'Shop All Products': 'ALL',
-        'Objects & Living': 'OBJECTS & LIVING',
-        'Traditional Craft': 'TRADITIONAL CRAFT',
-        'Art & Textiles': 'ART & TEXTILES',
-      };
-      if (itemLabel === 'Makers & Brands') onNavigate({ type: 'makers' });
-      else if (itemLabel === 'Events') onNavigate({ type: 'coming_soon', title: 'Events', subtitle: 'Discover events and experiences connected to the Raffia community.' });
-      else onNavigate({ type: 'marketplace', category: categoryMap[itemLabel] || 'ALL' });
-      return;
-    }
-    if (activeTab === 'THE PROJECT') {
-      const sectionMap: Record<string, 'about' | 'vision' | 'legacy-year' | 'programmes' | 'impact' | 'partners'> = {
-        'About the Project': 'about',
-        'Our Vision': 'vision',
-        'The Legacy Year': 'legacy-year',
-        'Our Programmes': 'programmes',
-        'Why This Matters': 'impact',
-        'Partnerships': 'partners',
-      };
-      onNavigate({ type: 'project', section: sectionMap[itemLabel] || 'about' });
-      return;
-    }
-    if (activeTab === 'THE FESTIVAL') {
-      if (itemLabel === 'Become a Vendor') onNavigate({ type: 'makers' });
-      else onNavigate({ type: 'festival' });
-      return;
-    }
-    if (activeTab === 'RAFFIA') {
-      const topicMap: Record<string, string> = {
-        'Why Raffia?': 'what-is-raffia',
-        'Traditional Knowledge': 'traditional-knowledge',
-        'Culture & Identity': 'raffia-culture',
-        'Creativity & Performance': 'raffia-creativity',
-        'Opportunity & Enterprise': 'raffia-enterprise',
-        'Tourism & Experiences': 'future-of-raffia',
-      };
-      onNavigate({ type: 'raffia', topicSlug: topicMap[itemLabel] });
-      return;
-    }
-    if (activeTab === 'EXPLORE') {
-      const sectionMap: Record<string, string> = {
-        'Raffia Stories': 'raffia-stories',
-        'People & Makers': 'people-makers',
-        'Journal': 'journal',
-        'Global Raffia': 'global-raffia',
-        'Archive': 'archive',
-        'Exhibitions': 'exhibitions',
-        'Videos': 'videos',
-        'Photo Stories': 'photo-stories',
-        'Opportunities': 'opportunities',
-      };
-      if (itemLabel === 'Journal') {
-        onNavigate({ type: 'journal' });
-      } else if (itemLabel === 'People & Makers') {
-        onNavigate({ type: 'makers' });
-      } else {
-        onNavigate({ type: 'explore', section: sectionMap[itemLabel] });
-      }
-      return;
-    }
-    if (activeTab === 'GET INVOLVED') {
-      const sectionMap: Record<string, 'partner' | 'sponsor' | 'donate' | 'volunteer'> = {
-        'Festival Sponsors': 'sponsor',
-        'Programme Sponsors': 'sponsor',
-        'Legacy Partners': 'partner',
-        'Knowledge Partners': 'partner',
-        'Media & Creative Partners': 'partner',
-        'Tourism & Destination Partners': 'partner',
-      };
-      onNavigate({ type: 'get_involved', section: sectionMap[itemLabel] || 'partner' });
-      return;
-    }
-    onNavigate({
-      type: 'coming_soon',
-      title: itemLabel,
-      subtitle: 'This section is being prepared as part of the Raffia Legacy Project.',
-    });
-  };
+  const activeItem = hoveredItem && menu.items.includes(hoveredItem) ? hoveredItem : null;
+  const navigate = (route: ViewRoute) => { onClose(); onNavigate(route); };
 
   return (
     <div className="mega-menu" onMouseEnter={onKeepOpen}>
       <div className="mega-menu-inner">
-        {/* Left Side: Directory Navigation */}
         <div className="lg:col-span-7 flex flex-col justify-between">
           <div>
             <div className="mega-menu-heading mb-6 pb-4 border-b border-white/10">
-              <span className="text-xs font-mono text-[#C8A978] uppercase tracking-widest block mb-1 font-semibold">
-                {menu.category}
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                {menu.title}
-              </h2>
+              <span className="text-xs font-mono text-[#C8A978] uppercase tracking-widest block mb-1 font-semibold">{menu.category}</span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{menu.title}</h2>
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
               {menu.items.map((item) => (
-                <button
-                  key={item.label}
-                  onMouseEnter={() => setHoveredItem(item)}
-                  onClick={() => clickItem(item.label)}
-                  className="group flex items-center justify-between text-left py-2 px-3 border border-transparent hover:border-white/20 hover:bg-white/5 transition-all cursor-pointer rounded-xs"
-                >
-                  <div>
-                    <span className="text-xs sm:text-sm font-sans font-bold text-white/90 group-hover:text-white transition-colors block">
-                      {item.label}
-                    </span>
-                  </div>
-                  <ArrowUpRight
-                    size={15}
-                    className="text-white/30 group-hover:text-[#C8A978] opacity-0 group-hover:opacity-100 transition-all"
-                  />
+                <button key={item.label} onMouseEnter={() => setHoveredItem(item)} onFocus={() => setHoveredItem(item)} onClick={() => navigate(item.route)} className="group flex items-center justify-between text-left py-3 px-3 border border-transparent hover:border-white/20 hover:bg-white/5 transition-all cursor-pointer">
+                  <span className="text-sm font-sans font-bold text-white/90 group-hover:text-[#C8A978] transition-colors">{item.label}</span>
+                  <ArrowUpRight size={15} className="text-white/35 group-hover:text-[#C8A978] transition-all" />
                 </button>
               ))}
             </div>
           </div>
-
-          <div className="pt-6 border-t border-white/10 flex items-center justify-between text-xs font-mono text-white/60 mt-6">
-            <span>DANCE VILLE · RAFFIA LEGACY PROJECT</span>
-            <button
-              onClick={() => {
-                onClose();
-                onNavigate({ type: 'marketplace' });
-              }}
-              className="text-[#C8A978] hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
-            >
-              <span>RAFFIA MARKETPLACE</span>
-              <ArrowRight size={13} />
-            </button>
+          <div className="pt-5 border-t border-white/10 flex items-center justify-between text-xs font-mono text-white/60 mt-6">
+            <span>RAFFIA LEGACY PROJECT</span>
+            <button onClick={() => navigate({ type: 'marketplace' })} className="text-[#C8A978] hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"><span>VISIT MARKETPLACE</span><ArrowRight size={13} /></button>
           </div>
         </div>
-
-        {/* Right Side: Large Contextual Image Showcase */}
-        <div className="lg:col-span-5 relative hidden lg:block rounded-xs overflow-hidden border border-white/10 min-h-[380px] bg-[#11100E] dark-section">
+        <div className="lg:col-span-5 relative hidden lg:block rounded-xs overflow-hidden border border-white/10 min-h-[340px] bg-[#11100E] dark-section">
           <AnimatePresence mode="wait">
-            <motion.div
-              key={activeImage}
-              initial={{ opacity: 0, scale: 1.04 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.45, ease: 'easeOut' }}
-              className="absolute inset-0"
-            >
-              <img
-                src={activeImage}
-                alt={activeHeadline}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center filter brightness-[0.88]"
-              />
+            <motion.div key={activeItem?.label || menu.title} initial={{ opacity: 0, scale: 1.025 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} className="absolute inset-0">
+              <img src={menu.image} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover brightness-[0.72]" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#11100E] via-[#11100E]/30 to-transparent" />
             </motion.div>
           </AnimatePresence>
-
           <div className="absolute inset-x-0 bottom-0 p-6 z-10">
-            <motion.div
-              key={activeHeadline}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
-            >
-              <span className="text-xs font-mono text-[#C8A978] tracking-widest uppercase block mb-1 font-semibold">
-                RAFFIA LEGACY PROJECT
-              </span>
-              <h4 className="text-xl font-bold text-white tracking-tight leading-snug font-sans">
-                {activeHeadline}
-              </h4>
-              <p className="text-xs text-white/80 mt-1 leading-relaxed line-clamp-2 font-sans">
-                {activeCaption}
-              </p>
-            </motion.div>
+            <span className="text-xs font-mono text-[#C8A978] tracking-widest uppercase block mb-2 font-semibold">RAFFIA LEGACY PROJECT</span>
+            <h3 className="text-2xl font-bold text-white tracking-tight">{activeItem?.label || menu.title}</h3>
+            <p className="text-sm text-white/80 mt-2 leading-relaxed">{activeItem?.caption || menu.caption}</p>
           </div>
         </div>
       </div>
