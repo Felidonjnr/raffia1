@@ -93,7 +93,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({ section, onNavigate })
               <motion.button
                 key={item.slug}
                 whileHover={{ y: -5 }}
-                onClick={() => onNavigate({ type: 'explore', section: item.slug })}
+                onClick={() => item.slug === 'journal' ? onNavigate({ type: 'journal' }) : onNavigate({ type: 'explore', section: item.slug })}
                 className={`group text-left min-h-[250px] p-7 sm:p-8 border transition-all flex flex-col justify-between cursor-pointer ${isActive ? 'bg-[#241A14] text-white border-[#C8A978]' : 'bg-[#EAE1D1] border-[#241A14]/15 hover:border-[#B65332]/60'}`}
               >
                 <div className="flex items-start justify-between">
