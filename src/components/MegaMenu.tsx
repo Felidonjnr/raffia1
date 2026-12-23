@@ -25,6 +25,7 @@ const MENUS: Record<MegaMenuTab, MenuData> = {
     items: [
       { label: 'About the Project', caption: 'The purpose and story behind the project.', route: { type: 'project', section: 'about' } },
       { label: 'Our Vision', caption: 'The future we are working to build.', route: { type: 'project', section: 'vision' } },
+      { label: 'Our Programmes', caption: 'The three connected programmes shaping the legacy.', route: { type: 'project', section: 'programmes' } },
       { label: 'Why This Matters', caption: 'The cultural and economic value of raffia.', route: { type: 'project', section: 'impact' } },
       { label: 'Partnerships', caption: 'Work with us to grow the legacy.', route: { type: 'project', section: 'partners' } },
     ],
