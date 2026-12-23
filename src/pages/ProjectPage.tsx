@@ -272,23 +272,13 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ initialSection = 'abou
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
             {
-              t: 'RAFFIA SCHOOL PROGRAMME',
-              d: 'Children discover raffia, heritage, craft, Utta, music, storytelling, nature and creativity.',
-              img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg',
-            },
-            {
-              t: 'YOUNG RAFFIA INNOVATORS',
-              d: 'Young people ask: "What can raffia become in the future?"',
+              t: 'YOUNG RAFFIA INNOVATORS / RAFFIA INCUBATION AND TRAINING PROGRAM',
+              d: 'Young people explore what raffia can become, while promising ideas are developed into practical skills, products, businesses and sustainable opportunities.',
               img: 'https://upload.wikimedia.org/wikipedia/commons/9/99/Panel%2C_Bushong_people%2C_mid-20th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_openwork_embroidery%2C_and_wrapping%2C_HMA.JPG',
             },
             {
-              t: 'RAFFIA DESIGN CHALLENGE',
-              d: 'Artisans, designers and creatives turn heritage into new products, fashion, art, performance and design.',
-              img: 'https://upload.wikimedia.org/wikipedia/commons/9/96/Woman%27s_ceremonial_overskirt%2C_Shoowa%2C_late_19th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_cut-pile_embroidery%2C_HMA.JPG',
-            },
-            {
-              t: 'RAFFIA INCUBATION AND TRAINING PROGRAM',
-              d: 'Strong ideas become products, businesses, partnerships and livelihoods.',
+              t: 'WOVEN: THE MUSICAL',
+              d: 'A theatrical celebration of raffia heritage through music, movement, performance and storytelling.',
               img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Kongo_Basket.jpg/1280px-Kongo_Basket.jpg',
             },
             {
@@ -296,16 +286,11 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ initialSection = 'abou
               d: 'The community and the world experience the culture, creativity, products and opportunities created throughout the year.',
               img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Raffia_Basket_Making.jpg/1280px-Raffia_Basket_Making.jpg',
             },
-            {
-              t: 'THE NEXT LEGACY YEAR',
-              d: 'New students, artisans, designers and entrepreneurs enter the ecosystem. The cycle continues.',
-              img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Raffia_hand_bag.jpg/1000px-Raffia_hand_bag.jpg',
-            },
           ].map((item) => (
             <div
               key={item.t}
               onClick={() => {
-                if (item.t === 'RAFFIA INCUBATION AND TRAINING PROGRAM') {
+                if (item.t === 'YOUNG RAFFIA INNOVATORS / RAFFIA INCUBATION AND TRAINING PROGRAM') {
                   onNavigate({ type: 'incubator' });
                   return;
                 }
