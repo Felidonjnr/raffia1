@@ -140,15 +140,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
         onGetTicket={() => onNavigate({ type: 'festival' })}
       />
 
-      <section className="bg-[#1F1A17] text-[#F3EBDD] px-6 lg:px-12 py-10 sm:py-12 border-b border-[#C8A978]/30">
+      <section className="bg-[#241A14] text-[#F3EBDD] px-6 lg:px-12 py-10 sm:py-12 border-b border-[#C8A978]/30">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7">
             <p className="text-[10px] sm:text-xs font-sans font-bold tracking-[0.25em] text-[#C8A978] uppercase mb-3">15–17 OCTOBER 2027 · IKOT EKPENE, AKWA IBOM</p>
-            <h2 className="font-editorial text-3xl sm:text-5xl leading-tight">THE COUNTDOWN TO RAFFIA FESTIVAL 2027</h2>
+            <h2 className="font-editorial text-3xl sm:text-5xl leading-tight text-[#F3EBDD]">THE COUNTDOWN TO RAFFIA FESTIVAL 2027</h2>
             <div className="grid grid-cols-4 gap-2 sm:gap-4 mt-6 max-w-xl">
               {([{label:'DAYS',value:festivalCountdown.days},{label:'HOURS',value:festivalCountdown.hours},{label:'MINUTES',value:festivalCountdown.minutes},{label:'SECONDS',value:festivalCountdown.seconds}]).map((unit) => (
                 <div key={unit.label} className="border border-[#C8A978]/35 bg-white/5 text-center py-3 sm:py-4">
-                  <span className="block font-editorial text-2xl sm:text-4xl tabular-nums">{String(unit.value).padStart(2,'0')}</span>
+                  <span className="block font-editorial text-2xl sm:text-4xl tabular-nums text-[#F3EBDD]">{String(unit.value).padStart(2,'0')}</span>
                   <span className="block text-[9px] tracking-[0.18em] text-[#C8A978] mt-1">{unit.label}</span>
                 </div>
               ))}
@@ -159,7 +159,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
             <div className="grid grid-cols-2 gap-3">
               <div className="border border-white/15 bg-white/5 p-4 sm:p-5">
                 <p className="text-xs uppercase tracking-widest text-white/65">Basic</p>
-                <p className="font-editorial text-2xl sm:text-4xl mt-2">₦35,000</p>
+                <p className="font-editorial text-2xl sm:text-4xl mt-2 text-[#F3EBDD]">₦35,000</p>
               </div>
               <div className="border border-[#C8A978] bg-[#C8A978] text-[#1F1A17] p-4 sm:p-5">
                 <p className="text-xs uppercase tracking-widest font-bold">VIP</p>
@@ -289,7 +289,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
       </section>
 
       {/* RAFFIA ENTERPRISE INCUBATOR FEATURE */}
-      <section id="the-project" className="relative overflow-hidden bg-[#241A14] text-[#F3EBDD] dark-section border-b border-white/10">
+      <section id="the-project" className="relative overflow-hidden bg-[#241A14] text-[#F3EBDD] border-b border-white/10">
         <div className="max-w-[1560px] mx-auto px-6 lg:px-12 py-20 sm:py-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6 relative z-10">
@@ -561,7 +561,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
           </div>
 
           {/* PDF Page 8: Ways to give */}
-          <div className="p-5 bg-[#241A14] text-[#C8A978] font-sans text-sm text-center font-bold tracking-wider dark-section">
+          <div className="p-5 bg-[#241A14] text-[#C8A978] font-sans text-sm text-center font-bold tracking-wider">
             DONATE • SPONSOR AN ACTIVITY • GIVE IN-KIND • VOLUNTEER • SHARE YOUR EXPERTISE
           </div>
         </div>
