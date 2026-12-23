@@ -4,6 +4,7 @@ import { CartProvider } from './context/CartContext';
 import { MarketplaceDataProvider } from './context/MarketplaceDataContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { NewsletterPopup } from './components/NewsletterPopup';
 import { SiteAnnouncement } from './components/SiteAnnouncement';
 import { CartDrawer } from './components/CartDrawer';
 import { SearchModal } from './components/SearchModal';
@@ -266,6 +267,7 @@ export default function App() {
             onNavigateToCheckout={() => navigateTo({ type: 'checkout' })}
           />
           <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} onNavigate={navigateTo} />
+          <NewsletterPopup />
           <Footer onNavigate={navigateTo} />
         </div>
       </MarketplaceDataProvider>
