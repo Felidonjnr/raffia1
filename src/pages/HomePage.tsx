@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight, ArrowRight, ChevronRight, Maximize2 } from 'lucide-react';
 import { ViewRoute, Product } from '../types';
@@ -9,6 +9,18 @@ import { ProductQuickView } from '../components/ProductQuickView';
 import { MotionReveal } from '../components/MotionReveal';
 import { ImageLightbox, LightboxImage } from '../components/ImageLightbox';
 import { JournalHighlights } from '../components/JournalHighlights';
+
+const FESTIVAL_START = new Date('2027-10-15T00:00:00+01:00');
+
+function getFestivalCountdown() {
+  const remaining = Math.max(0, FESTIVAL_START.getTime() - Date.now());
+  return {
+    days: Math.floor(remaining / 86400000),
+    hours: Math.floor((remaining % 86400000) / 3600000),
+    minutes: Math.floor((remaining % 3600000) / 60000),
+    seconds: Math.floor((remaining % 60000) / 1000),
+  };
+}
 
 interface HomePageProps {
   onNavigate: (route: ViewRoute) => void;
@@ -96,6 +108,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
   const [activePillarWord, setActivePillarWord] = useState<string>('HISTORY');
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(null);
+  const [festivalCountdown, setFestivalCountdown] = useState(() => getFestivalCountdown());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setFestivalCountdown(getFestivalCountdown()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
   const { products: PRODUCTS } = useMarketplaceData();
 
   const marketplacePreview = PRODUCTS.slice(0, 3);
@@ -121,6 +139,37 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
         onShopCollection={() => onNavigate({ type: 'marketplace' })}
         onGetTicket={() => onNavigate({ type: 'festival' })}
       />
+
+      <section className="bg-[#1F1A17] text-[#F3EBDD] px-6 lg:px-12 py-10 sm:py-12 border-b border-[#C8A978]/30">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-7">
+            <p className="text-[10px] sm:text-xs font-sans font-bold tracking-[0.25em] text-[#C8A978] uppercase mb-3">15–17 OCTOBER 2027 · IKOT EKPENE, AKWA IBOM</p>
+            <h2 className="font-editorial text-3xl sm:text-5xl leading-tight">THE COUNTDOWN TO RAFFIA FESTIVAL 2027</h2>
+            <div className="grid grid-cols-4 gap-2 sm:gap-4 mt-6 max-w-xl">
+              {([{label:'DAYS',value:festivalCountdown.days},{label:'HOURS',value:festivalCountdown.hours},{label:'MINUTES',value:festivalCountdown.minutes},{label:'SECONDS',value:festivalCountdown.seconds}]).map((unit) => (
+                <div key={unit.label} className="border border-[#C8A978]/35 bg-white/5 text-center py-3 sm:py-4">
+                  <span className="block font-editorial text-2xl sm:text-4xl tabular-nums">{String(unit.value).padStart(2,'0')}</span>
+                  <span className="block text-[9px] tracking-[0.18em] text-[#C8A978] mt-1">{unit.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="text-[10px] sm:text-xs font-bold tracking-[0.22em] text-[#C8A978] uppercase mb-4">FESTIVAL TICKETS</p>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="border border-white/15 bg-white/5 p-4 sm:p-5">
+                <p className="text-xs uppercase tracking-widest text-white/65">Basic</p>
+                <p className="font-editorial text-2xl sm:text-4xl mt-2">₦35,000</p>
+              </div>
+              <div className="border border-[#C8A978] bg-[#C8A978] text-[#1F1A17] p-4 sm:p-5">
+                <p className="text-xs uppercase tracking-widest font-bold">VIP</p>
+                <p className="font-editorial text-2xl sm:text-4xl mt-2">₦200,000</p>
+              </div>
+            </div>
+            <button onClick={() => onNavigate({ type: 'festival' })} className="mt-4 w-full sm:w-auto bg-[#B65332] hover:bg-[#a04627] text-white font-bold text-xs tracking-widest px-6 py-4 transition-colors">VIEW FESTIVAL DETAILS <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </section>
 
       {/* WHY RAFFIA? (PDF Page 2) */}
       <section id="why-raffia" className="py-24 sm:py-32 px-6 lg:px-12 bg-[#F3EBDD] border-b border-[#241A14]/15">
