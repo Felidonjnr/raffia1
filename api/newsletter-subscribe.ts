@@ -23,10 +23,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const website = String(body.website ?? "");
     const source = String(body.source ?? "website").slice(0, 80);
 
-    // Quietly accept bot submissions without forwarding them.
     if (website) return res.status(200).json({ ok: true });
     if (!consent) return res.status(400).json({ error: "Consent is required." });
-    if (email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    const emailParts = email.split("@");
+    if (email.length > 254 || emailParts.length !== 2 || !emailParts[0] || !emailParts[1] || !emailParts[1].includes(".") || emailParts[1].startsWith(".") || emailParts[1].endsWith(".")) {
       return res.status(400).json({ error: "Enter a valid email address." });
     }
 
@@ -37,9 +37,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(503).json({ error: "Subscription service is not configured." });
     }
 
-    // The Supabase Edge Function is the single source of truth for database,
-    // Brevo and Make/Google Sheets sync. Do not duplicate those integrations here.
-    const response = await fetch(supabaseUrl.replace(/\\/$/, "") + "/functions/v1/newsletter-subscribe", {
+    const response = await fetch(supabaseUrl.replace(/\/$/, "") + "/functions/v1/newsletter-subscribe", {
       method: "POST",
       headers: {
         apikey: publishableKey,
