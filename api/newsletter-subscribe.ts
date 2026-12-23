@@ -26,97 +26,47 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // Quietly accept bot submissions without forwarding them.
     if (website) return res.status(200).json({ ok: true });
     if (!consent) return res.status(400).json({ error: "Consent is required." });
-    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
       return res.status(400).json({ error: "Enter a valid email address." });
     }
 
-    const apiKey = process.env.BREVO_API_KEY;
-    const listId = Number(process.env.BREVO_LIST_ID);
-    if (!apiKey || !Number.isInteger(listId) || listId <= 0) {
-      console.error("Newsletter integration is missing BREVO_API_KEY or BREVO_LIST_ID.");
+    const supabaseUrl = process.env.VITE_SUPABASE_URL;
+    const publishableKey = process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+    if (!supabaseUrl || !publishableKey) {
+      console.error("Newsletter integration is missing Supabase URL or publishable key.");
       return res.status(503).json({ error: "Subscription service is not configured." });
     }
 
-    const response = await fetch("https://api.brevo.com/v3/contacts", {
+    // The Supabase Edge Function is the single source of truth for database,
+    // Brevo and Make/Google Sheets sync. Do not duplicate those integrations here.
+    const response = await fetch(supabaseUrl.replace(/\\/$/, "") + "/functions/v1/newsletter-subscribe", {
       method: "POST",
       headers: {
-        "api-key": apiKey,
-        accept: "application/json",
+        apikey: publishableKey,
         "content-type": "application/json",
       },
-      body: JSON.stringify({ email, listIds: [listId], updateEnabled: true }),
+      body: JSON.stringify({ email, consent: true, source, website: "" }),
     });
 
-    if (!response.ok) {
-      const details = await response.text();
-      console.error("Brevo contact sync failed:", response.status, details.slice(0, 500));
+    const responseText = await response.text();
+    let result: Record<string, unknown> = {};
+    try {
+      result = JSON.parse(responseText) as Record<string, unknown>;
+    } catch {
+      console.error("Newsletter Edge Function returned a non-JSON response:", response.status);
       return res.status(502).json({ error: "We could not complete your subscription right now. Please try again shortly." });
     }
 
-    // Sync the same validated signup into the shared Google Sheet.
-    // Apps Script upserts by normalized email, so retries never create duplicate rows.
-    const sheetsWebhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
-    const sheetsWebhookSecret = process.env.GOOGLE_SHEETS_WEBHOOK_SECRET;
-    let sheetsSynced = false;
-
-    if (sheetsWebhookUrl && sheetsWebhookSecret) {
-      try {
-        const sheetsResponse = await fetch(sheetsWebhookUrl, {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({
-            secret: sheetsWebhookSecret,
-            email,
-            consent: true,
-            source,
-            brevoStatus: "synced",
-            subscribedAt: new Date().toISOString(),
-          }),
-        });
-        const sheetsResponseText = await sheetsResponse.text();
-        let sheetsResult: Record<string, unknown> = {};
-        try {
-          sheetsResult = JSON.parse(sheetsResponseText) as Record<string, unknown>;
-        } catch {
-          // Google Apps Script may return an HTML access/error page instead of JSON.
-        }
-        sheetsSynced = sheetsResponse.ok && sheetsResult?.ok === true;
-        if (!sheetsSynced) {
-          // Log response diagnostics without logging the webhook secret or subscriber email.
-          console.error("Newsletter Google Sheets sync failed:", {
-            status: sheetsResponse.status,
-            contentType: sheetsResponse.headers.get("content-type"),
-            finalUrl: new URL(sheetsResponse.url).host,
-            response: sheetsResponseText.slice(0, 700),
-          });
-        }
-      } catch (sheetsError) {
-        console.error("Newsletter Google Sheets sync failed:", sheetsError);
-      }
-    } else {
-      console.error("Newsletter Google Sheets sync skipped: webhook URL or secret is missing.");
+    if (!response.ok || result.ok !== true) {
+      return res.status(response.status >= 400 && response.status < 600 ? response.status : 502)
+        .json({ error: result.error || "We could not complete your subscription right now. Please try again shortly." });
     }
 
-    // Mirror the successful signup into the protected Raffia subscriber table.
-    // The Edge Function records consent before attempting its idempotent Brevo sync.
-    const supabaseUrl = process.env.VITE_SUPABASE_URL;
-    const publishableKey = process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-    if (supabaseUrl && publishableKey) {
-      try {
-        const recordResponse = await fetch(supabaseUrl + "/functions/v1/newsletter-subscribe", {
-          method: "POST",
-          headers: { apikey: publishableKey, "content-type": "application/json" },
-          body: JSON.stringify({ email, consent: true, source, website: "", recordOnly: true }),
-        });
-        if (!recordResponse.ok) console.error("Newsletter database mirror returned:", recordResponse.status);
-      } catch (recordError) {
-        console.error("Newsletter database mirror failed:", recordError);
-      }
-    } else {
-      console.error("Newsletter database mirror skipped: Supabase URL or publishable key is missing.");
-    }
-
-    return res.status(200).json({ ok: true, synced: true, sheetsSynced });
+    return res.status(200).json({
+      ok: true,
+      synced: result.synced === true,
+      sheetsSynced: result.sheetsSynced === true,
+    });
   } catch (error) {
     console.error("Newsletter subscription error:", error);
     return res.status(500).json({ error: "Unable to process your subscription right now." });
