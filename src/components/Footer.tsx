@@ -32,6 +32,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
     { title: 'THE PROJECT', links: [
       { label: 'About the Project', route: { type: 'project', section: 'about' } },
       { label: 'Our Vision', route: { type: 'project', section: 'vision' } },
+      { label: 'Our Programmes', route: { type: 'project', section: 'programmes' } },
       { label: 'Why This Matters', route: { type: 'project', section: 'impact' } },
     ] },
     { title: 'DISCOVER', links: [
