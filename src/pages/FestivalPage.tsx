@@ -21,8 +21,21 @@ const EXPERIENCE_IMAGES: Record<string, string> = {
   '08': 'https://upload.wikimedia.org/wikipedia/commons/9/99/Panel%2C_Bushong_people%2C_mid-20th_century%2C_raffia_palm_fiber%2C_plain_weave%2C_openwork_embroidery%2C_and_wrapping%2C_HMA.JPG',
 };
 
+const FESTIVAL_START = new Date('2027-10-15T00:00:00+01:00');
+const TICKET_PRICES = { Basic: 35000, VIP: 200000 } as const;
+
+function getFestivalCountdown() {
+  const remaining = Math.max(0, FESTIVAL_START.getTime() - Date.now());
+  return {
+    days: Math.floor(remaining / 86400000),
+    hours: Math.floor((remaining % 86400000) / 3600000),
+    minutes: Math.floor((remaining % 3600000) / 60000),
+    seconds: Math.floor((remaining % 60000) / 1000),
+  };
+}
+
 const FestivalRegistrationForm: React.FC<{ events: any[] }> = ({ events }) => {
-  const [form, setForm] = useState({ event_id: events[0]?.id || '', full_name: '', email: '', phone: '', organization: '', ticket_type: 'General', quantity: '1', website: '' });
+  const [form, setForm] = useState({ event_id: events[0]?.id || '', full_name: '', email: '', phone: '', organization: '', ticket_type: 'Basic', quantity: '1', website: '' });
   const [consent, setConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -55,7 +68,7 @@ const FestivalRegistrationForm: React.FC<{ events: any[] }> = ({ events }) => {
       <label><span className="block text-xs font-bold mb-2">Email address</span><input type="email" className={inputClass} value={form.email} onChange={e => update('email',e.target.value)} required maxLength={254} autoComplete="email"/></label>
       <label><span className="block text-xs font-bold mb-2">Phone number</span><input type="tel" className={inputClass} value={form.phone} onChange={e => update('phone',e.target.value)} required maxLength={40} autoComplete="tel"/></label>
       <label><span className="block text-xs font-bold mb-2">Organisation (optional)</span><input className={inputClass} value={form.organization} onChange={e => update('organization',e.target.value)} maxLength={180}/></label>
-      <label><span className="block text-xs font-bold mb-2">Ticket type</span><select className={inputClass} value={form.ticket_type} onChange={e => update('ticket_type',e.target.value)}><option>General</option><option>Student</option><option>VIP</option></select></label>
+      <label><span className="block text-xs font-bold mb-2">Ticket type</span><select className={inputClass} value={form.ticket_type} onChange={e => update('ticket_type',e.target.value)}><option>Basic</option><option>VIP</option></select></label>
       <label><span className="block text-xs font-bold mb-2">Number of places (max 10)</span><input type="number" min="1" max="10" className={inputClass} value={form.quantity} onChange={e => update('quantity',e.target.value)} required/></label>
     </div>
     <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"><label>Leave this field empty<input tabIndex={-1} autoComplete="off" value={form.website} onChange={e => update('website',e.target.value)}/></label></div>
@@ -69,6 +82,12 @@ export const FestivalPage: React.FC<FestivalPageProps> = ({ onNavigate }) => {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(null);
   const [publishedEvents, setPublishedEvents] = useState<any[]>([]);
+  const [countdown, setCountdown] = useState(() => getFestivalCountdown());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setCountdown(getFestivalCountdown()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -151,6 +170,38 @@ export const FestivalPage: React.FC<FestivalPageProps> = ({ onNavigate }) => {
                 Akwa Ibom State, Nigeria
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="max-w-[1440px] mx-auto px-6 lg:px-12 py-14 border-b border-[#181513]/10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7">
+            <p className="text-xs font-mono uppercase tracking-[0.25em] text-[#B84A28] font-bold mb-3">15–17 OCTOBER 2027 · IKOT EKPENE, AKWA IBOM</p>
+            <h2 className="font-editorial text-3xl sm:text-5xl text-[#181513]">THE COUNTDOWN HAS BEGUN.</h2>
+            <p className="text-sm text-[#57524E] mt-3">Three days of raffia heritage, creativity, culture and opportunity.</p>
+            <div className="grid grid-cols-4 gap-2 sm:gap-4 mt-7 max-w-xl">
+              {([{label:'DAYS',value:countdown.days},{label:'HOURS',value:countdown.hours},{label:'MINUTES',value:countdown.minutes},{label:'SECONDS',value:countdown.seconds}]).map((unit) => (
+                <div key={unit.label} className="bg-[#1F1A17] text-[#FAF7F2] text-center py-4 sm:py-5">
+                  <span className="block font-editorial text-2xl sm:text-4xl tabular-nums">{String(unit.value).padStart(2,'0')}</span>
+                  <span className="block text-[9px] sm:text-[10px] tracking-[0.18em] text-[#C8B28B] mt-1">{unit.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#B84A28] font-bold mb-4">FESTIVAL TICKETS</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="border border-[#181513]/15 bg-white p-5">
+                <p className="text-xs uppercase tracking-widest text-[#73695E]">Basic</p>
+                <p className="font-editorial text-3xl sm:text-4xl text-[#181513] mt-2">₦35,000</p>
+              </div>
+              <div className="border border-[#C8A978] bg-[#1F1A17] text-[#FAF7F2] p-5">
+                <p className="text-xs uppercase tracking-widest text-[#C8B28B]">VIP</p>
+                <p className="font-editorial text-3xl sm:text-4xl mt-2">₦200,000</p>
+              </div>
+            </div>
+            <p className="text-xs text-[#73695E] mt-3">Ticket registration details will be announced shortly.</p>
           </div>
         </div>
       </section>
@@ -282,10 +333,10 @@ export const FestivalPage: React.FC<FestivalPageProps> = ({ onNavigate }) => {
             RAFFIA FESTIVAL 2027
           </span>
           <h3 className="font-editorial text-4xl sm:text-5xl font-light text-[#FAF7F2] mb-4">
-            COMING SOON
+            15–17 OCTOBER 2027
           </h3>
           <p className="text-sm sm:text-base text-[#FAF7F2]/70 leading-relaxed max-w-2xl mx-auto font-sans">
-            The flagship celebration of the Raffia Legacy Project. Festival programme, experiences and participation details will be announced as preparations continue.
+            The flagship celebration of the Raffia Legacy Project. Join us for three days of culture, craftsmanship, creativity and new possibilities.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3 text-xs sm:text-sm font-bold tracking-wide text-[#C8B28B]">
             <span>RAFFIA PARADE</span><span>•</span><span>ECONOMY SUMMIT</span><span>•</span><span>INNOVATION LAB</span><span>•</span><span>FASHION</span><span>•</span><span>PERFORMANCE</span><span>•</span><span>MARKETPLACE</span><span>•</span><span>RAFFIA VILLAGE</span>
