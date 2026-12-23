@@ -13,6 +13,7 @@ const sections = [
   ['about', 'About the Project'],
   ['vision', 'Our Vision'],
   ['legacy-year', 'The Legacy Year'],
+  ['programmes', 'Our Programmes'],
   ['impact', 'Why This Matters'],
   ['partners', 'Partnerships'],
 ] as const;
