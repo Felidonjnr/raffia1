@@ -1,9 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { X, ArrowUpRight } from 'lucide-react';
+import { X, ArrowUpRight, BookOpen, Palette, CalendarDays, Sprout } from 'lucide-react';
 
 const DISMISSED_KEY = 'raffia-newsletter-popup-dismissed';
 const SUBSCRIBED_KEY = 'raffia-newsletter-popup-subscribed';
 const DISMISS_DAYS = 7;
+
+const benefits = [
+  { icon: BookOpen, title: 'Stories & culture', detail: 'Discover the heritage behind the movement.' },
+  { icon: Palette, title: 'Makers & collections', detail: 'Meet artisans and explore new creations.' },
+  { icon: Sprout, title: 'Programmes & opportunities', detail: 'Hear about ways to learn, create and grow.' },
+  { icon: CalendarDays, title: 'Festival invitations', detail: 'Get important dates and event updates.' },
+];
 
 export const NewsletterPopup: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,6 +18,7 @@ export const NewsletterPopup: React.FC = () => {
   const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
+  const [isSuccess, setIsSuccess] = useState(false);
 
   useEffect(() => {
     try {
@@ -20,7 +28,8 @@ export const NewsletterPopup: React.FC = () => {
       if (dismissedAt && Date.now() - dismissedAt < cooldown) return;
     } catch { /* Continue without persistence when storage is unavailable. */ }
 
-    const timer = window.setTimeout(() => setIsOpen(true), 12000);
+    // Give visitors time to explore before inviting them to subscribe.
+    const timer = window.setTimeout(() => setIsOpen(true), 18000);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -29,23 +38,28 @@ export const NewsletterPopup: React.FC = () => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closePopup();
+      if (event.key === 'Escape' && !busy) closePopup();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, busy]);
 
   const closePopup = () => {
+    if (busy) return;
     try { localStorage.setItem(DISMISSED_KEY, String(Date.now())); } catch { /* Ignore storage errors. */ }
     setIsOpen(false);
   };
 
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!consent) { setStatus('Please confirm your consent to receive email updates.'); return; }
+    if (!consent) {
+      setStatus('Please confirm that you would like to receive email updates.');
+      return;
+    }
+
     setBusy(true);
     setStatus('');
     try {
@@ -59,14 +73,17 @@ export const NewsletterPopup: React.FC = () => {
         setStatus(result?.error || 'We could not complete your subscription. Please try again.');
         return;
       }
+
       try {
         localStorage.setItem(SUBSCRIBED_KEY, '1');
         localStorage.removeItem(DISMISSED_KEY);
       } catch { /* Subscription is still successful if storage is unavailable. */ }
-      setStatus('You’re on the list. Thank you for joining us.');
+
+      setIsSuccess(true);
+      setStatus('You’re on the list. Thank you for being part of the story.');
       setEmail('');
       setConsent(false);
-      window.setTimeout(() => setIsOpen(false), 1800);
+      window.setTimeout(() => setIsOpen(false), 2200);
     } catch {
       setStatus('We could not complete your subscription. Please try again.');
     } finally {
@@ -78,7 +95,7 @@ export const NewsletterPopup: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-[120] flex items-center justify-center bg-[#160F0C]/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[120] flex items-center justify-center bg-[#160F0C]/55 p-4 backdrop-blur-[3px]"
       onMouseDown={(event) => { if (event.target === event.currentTarget) closePopup(); }}
       role="presentation"
     >
@@ -86,41 +103,55 @@ export const NewsletterPopup: React.FC = () => {
         role="dialog"
         aria-modal="true"
         aria-labelledby="raffia-popup-title"
-        className="relative grid w-full max-w-[900px] overflow-hidden bg-[#F3EBDD] shadow-2xl md:min-h-[510px] md:grid-cols-[0.92fr_1.08fr]"
+        aria-describedby="raffia-popup-description"
+        className="relative w-full max-w-[540px] max-h-[calc(100dvh-2rem)] overflow-y-auto border border-[#D8C8B2] bg-[#F8F3EA] shadow-[0_24px_80px_rgba(22,15,12,0.28)]"
       >
-        <button
-          type="button"
-          onClick={closePopup}
-          aria-label="Close newsletter signup"
-          className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full border border-[#241A14]/15 bg-[#F3EBDD]/90 text-[#241A14] transition hover:bg-white"
-        ><X size={18} /></button>
-
-        <div className="relative flex min-h-[220px] flex-col justify-between overflow-hidden bg-[#2B1C15] p-7 text-[#F3EBDD] sm:p-10 md:min-h-full">
-          <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full border border-[#D7B98B]/20" />
-          <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full border border-[#D7B98B]/20" />
-          <div className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full border border-[#D7B98B]/20" />
-          <div className="relative">
-            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#D7B98B]">RAFFIA LEGACY PROJECT</p>
-            <div className="mt-10 hidden h-px w-16 bg-[#B65332] md:block" />
-            <p className="mt-5 text-sm leading-7 text-[#F3EBDD]/70">A living story of heritage, creativity and possibility.</p>
+        <div className="relative flex items-center justify-between gap-4 bg-[#2B1C15] px-6 py-4 sm:px-8">
+          <div className="flex items-center gap-3">
+            <span className="grid h-9 w-9 place-items-center border border-[#D7B98B]/50 font-serif text-xl italic text-[#D7B98B]">R</span>
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F3EBDD]">RAFFIA LEGACY</p>
+              <p className="mt-0.5 text-[9px] uppercase tracking-[0.18em] text-[#D7B98B]">Culture · Craft · Community</p>
+            </div>
           </div>
-          <div className="relative mt-8">
-            <p className="font-serif text-4xl leading-[1.08] sm:text-5xl">Keep the<br /><span className="italic text-[#D7B98B]">story alive.</span></p>
-            <p className="mt-5 max-w-xs text-xs leading-6 text-[#F3EBDD]/60">Discover the people, ideas and opportunities shaping the future of raffia.</p>
-          </div>
-          <div className="relative mt-8 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D7B98B]">
-            <span className="h-px w-7 bg-[#B65332]" /> CULTURE · CRAFT · COMMUNITY
-          </div>
+          <button
+            type="button"
+            onClick={closePopup}
+            disabled={busy}
+            aria-label="Close newsletter signup"
+            className="grid h-10 w-10 shrink-0 place-items-center border border-[#F3EBDD]/20 text-[#F3EBDD] transition hover:border-[#D7B98B] hover:text-[#D7B98B] disabled:cursor-not-allowed disabled:opacity-50"
+          ><X size={18} /></button>
+          <span className="pointer-events-none absolute bottom-0 left-0 h-[2px] w-20 bg-[#B65332]" />
         </div>
 
-        <div className="flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12 md:px-14">
-          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#B65332]">THE RAFFIA LEGACY LETTER</p>
-          <h2 id="raffia-popup-title" className="mt-4 max-w-md font-serif text-3xl leading-tight text-[#241A14] sm:text-[42px]">A little more of what matters.</h2>
-          <p className="mt-4 max-w-md text-sm leading-7 text-[#6E5C4E]">Get occasional notes on raffia culture, makers, new collections, programmes and the festival. Thoughtful updates, straight to your inbox.</p>
+        <div className="px-6 py-7 sm:px-8 sm:py-8">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B65332]">THE RAFFIA LEGACY LETTER</p>
+          <h2 id="raffia-popup-title" className="mt-3 max-w-[430px] font-serif text-[30px] leading-[1.13] text-[#241A14] sm:text-[36px]">
+            Stay connected to the <span className="italic text-[#B65332]">raffia movement.</span>
+          </h2>
+          <p id="raffia-popup-description" className="mt-3 max-w-[440px] text-[13px] leading-6 text-[#655649] sm:text-sm">
+            Get the stories, people and opportunities bringing raffia heritage into the future — delivered occasionally, not endlessly.
+          </p>
 
-          <form onSubmit={submit} className="mt-8 space-y-5">
-            <div>
-              <label htmlFor="raffia-popup-email" className="mb-2 block text-[10px] font-bold uppercase tracking-[0.16em] text-[#6E5C4E]">Your email address</label>
+          <div className="mt-5 grid grid-cols-1 gap-x-5 gap-y-3 sm:grid-cols-2">
+            {benefits.map(({ icon: Icon, title, detail }) => (
+              <div key={title} className="flex items-start gap-3">
+                <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center border border-[#D9C9B3] bg-[#F1E8DA] text-[#A34C30]">
+                  <Icon size={15} strokeWidth={1.7} />
+                </span>
+                <div>
+                  <p className="text-[11px] font-semibold leading-5 text-[#30241C]">{title}</p>
+                  <p className="text-[11px] leading-[1.5] text-[#76685A]">{detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <form onSubmit={submit} className="mt-6">
+            <label htmlFor="raffia-popup-email" className="mb-2 block text-[10px] font-bold uppercase tracking-[0.15em] text-[#5F5043]">
+              Your email address
+            </label>
+            <div className="flex flex-col gap-2 sm:flex-row">
               <input
                 id="raffia-popup-email"
                 type="email"
@@ -130,21 +161,48 @@ export const NewsletterPopup: React.FC = () => {
                 spellCheck={false}
                 value={email}
                 onChange={(event) => setEmail(event.target.value.replace(/\s/g, ''))}
-                placeholder="name@example.com"
-                className="h-14 w-full border border-[#CFC1AE] bg-white/70 px-4 text-sm text-[#241A14] outline-none transition placeholder:text-[#9A8B7B] focus:border-[#B65332] focus:ring-1 focus:ring-[#B65332]"
+                placeholder="you@example.com"
+                disabled={busy || isSuccess}
+                className="h-12 min-w-0 flex-1 border border-[#CDBCA6] bg-white px-4 text-sm text-[#241A14] outline-none transition placeholder:text-[#9B8B79] focus:border-[#B65332] focus:ring-1 focus:ring-[#B65332] disabled:opacity-60"
               />
+              <button
+                type="submit"
+                disabled={busy || isSuccess}
+                className="flex h-12 shrink-0 items-center justify-between gap-5 bg-[#B65332] px-5 text-[10px] font-bold uppercase tracking-[0.13em] text-white transition hover:bg-[#914128] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <span>{busy ? 'SENDING…' : isSuccess ? 'YOU’RE IN' : 'KEEP ME CONNECTED'}</span>
+                <ArrowUpRight size={16} />
+              </button>
             </div>
-            <label className="flex items-start gap-3 text-xs leading-5 text-[#6E5C4E]">
-              <input type="checkbox" required checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1 accent-[#B65332]" />
+
+            <label className="mt-3 flex items-start gap-2.5 text-[11px] leading-[1.55] text-[#6F6154]">
+              <input
+                type="checkbox"
+                required
+                checked={consent}
+                onChange={(event) => setConsent(event.target.checked)}
+                disabled={busy || isSuccess}
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#B65332]"
+              />
               <span>I agree to receive occasional email updates from Raffia Legacy. I can unsubscribe at any time.</span>
             </label>
-            <button type="submit" disabled={busy} className="flex h-14 w-full items-center justify-between bg-[#B65332] px-5 text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:bg-[#934127] disabled:cursor-not-allowed disabled:opacity-60">
-              <span>{busy ? 'SUBMITTING…' : 'JOIN THE LETTER'}</span><ArrowUpRight size={17} />
-            </button>
-            {status && <p role="status" aria-live="polite" className="text-xs leading-5 text-[#8B432B]">{status}</p>}
+
+            {status && (
+              <p role="status" aria-live="polite" className={`mt-3 text-xs leading-5 ${isSuccess ? 'text-[#42613D]' : 'text-[#9A452D]'}`}>
+                {status}
+              </p>
+            )}
           </form>
-          <button type="button" onClick={closePopup} className="mt-6 self-start text-xs text-[#8A7B6B] underline decoration-[#CFC1AE] underline-offset-4 transition hover:text-[#241A14]">Maybe later</button>
-          <p className="mt-7 text-[10px] leading-5 text-[#9A8B7B]">We respect your inbox. No spam, just occasional updates from the project.</p>
+
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E2D6C6] pt-4">
+            <p className="text-[10px] leading-5 text-[#837565]">No spam. Only meaningful updates from Raffia Legacy.</p>
+            <button
+              type="button"
+              onClick={closePopup}
+              disabled={busy}
+              className="text-[11px] font-medium text-[#796B5C] underline decoration-[#CDBCA6] underline-offset-4 transition hover:text-[#241A14] disabled:opacity-50"
+            >Maybe later</button>
+          </div>
         </div>
       </section>
     </div>
