@@ -26,16 +26,11 @@ export const NewsletterPopup: React.FC = () => {
 
   useEffect(() => {
     if (!isOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && !busy) closePopup();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, busy]);
 
   const closePopup = () => {
@@ -47,7 +42,7 @@ export const NewsletterPopup: React.FC = () => {
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!consent) {
-      setStatus('Please confirm your consent to receive updates.');
+      setStatus('Please confirm consent.');
       return;
     }
 
@@ -61,7 +56,7 @@ export const NewsletterPopup: React.FC = () => {
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result?.ok) {
-        setStatus(result?.error || 'Subscription failed. Please try again.');
+        setStatus(result?.error || 'Could not subscribe. Please try again.');
         return;
       }
 
@@ -71,12 +66,12 @@ export const NewsletterPopup: React.FC = () => {
       } catch { /* Subscription remains successful. */ }
 
       setIsSuccess(true);
-      setStatus('Thank you. You’re on the list.');
+      setStatus('You’re subscribed. Thank you!');
       setEmail('');
       setConsent(false);
       window.setTimeout(() => setIsOpen(false), 2000);
     } catch {
-      setStatus('Subscription failed. Please try again.');
+      setStatus('Could not subscribe. Please try again.');
     } finally {
       setBusy(false);
     }
@@ -85,78 +80,70 @@ export const NewsletterPopup: React.FC = () => {
   if (!isOpen) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-[120] flex items-center justify-center bg-[#160F0C]/45 p-4 backdrop-blur-[2px]"
-      onMouseDown={(event) => { if (event.target === event.currentTarget) closePopup(); }}
-      role="presentation"
+    <section
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="raffia-popup-title"
+      className="fixed bottom-4 right-4 z-[120] w-[calc(100%-2rem)] max-w-[340px] border border-[#D8C8B2] bg-[#F8F3EA] p-4 shadow-[0_12px_40px_rgba(22,15,12,0.18)] sm:bottom-6 sm:right-6"
     >
-      <section
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="raffia-popup-title"
-        aria-describedby="raffia-popup-description"
-        className="relative w-full max-w-[420px] border border-[#D8C8B2] bg-[#F8F3EA] px-6 py-7 shadow-[0_20px_60px_rgba(22,15,12,0.24)] sm:px-8"
-      >
-        <button
-          type="button"
-          onClick={closePopup}
-          disabled={busy}
-          aria-label="Close newsletter signup"
-          className="absolute right-4 top-4 grid h-8 w-8 place-items-center text-[#6F6154] transition hover:text-[#B65332] disabled:opacity-50"
-        ><X size={17} /></button>
+      <button
+        type="button"
+        onClick={closePopup}
+        disabled={busy}
+        aria-label="Close newsletter signup"
+        className="absolute right-3 top-3 grid h-7 w-7 place-items-center text-[#796B5C] hover:text-[#B65332] disabled:opacity-50"
+      ><X size={15} /></button>
 
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B65332]">RAFFIA LEGACY</p>
-        <h2 id="raffia-popup-title" className="mt-3 pr-5 font-serif text-[30px] leading-tight text-[#241A14]">
-          A story worth following.
-        </h2>
-        <p id="raffia-popup-description" className="mt-2 text-[13px] leading-6 text-[#6F6154]">
-          Raffia culture, inspiring makers and upcoming events — straight to your inbox.
-        </p>
+      <h2 id="raffia-popup-title" className="pr-8 text-sm font-semibold text-[#2B1C15]">
+        Get Raffia updates
+      </h2>
+      <p className="mt-1 text-[11px] text-[#76685A]">
+        Stories, makers and festival news.
+      </p>
 
-        <form onSubmit={submit} className="mt-5 space-y-3">
+      <form onSubmit={submit} className="mt-3">
+        <div className="flex gap-2">
           <input
-            id="raffia-popup-email"
             type="email"
             required
             autoComplete="email"
             autoCapitalize="none"
             spellCheck={false}
-            aria-label="Your email address"
+            aria-label="Email address"
             value={email}
             onChange={(event) => setEmail(event.target.value.replace(/\s/g, ''))}
-            placeholder="Your email address"
+            placeholder="Email address"
             disabled={busy || isSuccess}
-            className="h-12 w-full border border-[#CDBCA6] bg-white px-4 text-sm text-[#241A14] outline-none placeholder:text-[#9B8B79] focus:border-[#B65332] focus:ring-1 focus:ring-[#B65332] disabled:opacity-60"
+            className="h-10 min-w-0 flex-1 border border-[#CDBCA6] bg-white px-3 text-xs text-[#241A14] outline-none placeholder:text-[#9B8B79] focus:border-[#B65332] disabled:opacity-60"
           />
-
           <button
             type="submit"
             disabled={busy || isSuccess}
-            className="flex h-12 w-full items-center justify-between bg-[#B65332] px-4 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition hover:bg-[#914128] disabled:cursor-not-allowed disabled:opacity-60"
+            aria-label="Subscribe"
+            className="grid h-10 w-11 shrink-0 place-items-center bg-[#B65332] text-white transition hover:bg-[#914128] disabled:opacity-60"
           >
-            <span>{busy ? 'SUBSCRIBING…' : isSuccess ? 'SUBSCRIBED' : 'SUBSCRIBE'}</span>
-            <ArrowUpRight size={16} />
+            {busy ? <span className="text-[9px]">…</span> : isSuccess ? '✓' : <ArrowUpRight size={16} />}
           </button>
+        </div>
 
-          <label className="flex items-start gap-2 text-[10px] leading-5 text-[#786A5C]">
-            <input
-              type="checkbox"
-              required
-              checked={consent}
-              onChange={(event) => setConsent(event.target.checked)}
-              disabled={busy || isSuccess}
-              className="mt-1 h-3 w-3 shrink-0 accent-[#B65332]"
-            />
-            <span>Send me occasional updates. I can unsubscribe anytime.</span>
-          </label>
+        <label className="mt-2 flex items-center gap-2 text-[10px] text-[#786A5C]">
+          <input
+            type="checkbox"
+            required
+            checked={consent}
+            onChange={(event) => setConsent(event.target.checked)}
+            disabled={busy || isSuccess}
+            className="h-3 w-3 shrink-0 accent-[#B65332]"
+          />
+          <span>I agree to receive email updates.</span>
+        </label>
 
-          {status && (
-            <p role="status" aria-live="polite" className={`text-xs ${isSuccess ? 'text-[#42613D]' : 'text-[#9A452D]'}`}>
-              {status}
-            </p>
-          )}
-        </form>
-      </section>
-    </div>
+        {status && (
+          <p role="status" aria-live="polite" className={`mt-2 text-[11px] ${isSuccess ? 'text-[#42613D]' : 'text-[#9A452D]'}`}>
+            {status}
+          </p>
+        )}
+      </form>
+    </section>
   );
 };
